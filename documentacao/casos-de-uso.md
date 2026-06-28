@@ -1343,7 +1343,7 @@ Usuário autenticado.
 3. Um pagamento negado não poderá ativar a assinatura.
 4. Um usuário poderá possuir somente uma assinatura ativa por vez.
 5. Quando uma nova assinatura for aprovada, ela passará a representar o plano atual do usuário.
-6. A assinatura deverá possuir uma situação identificável, como ativa, inativa ou pendente.
+6. A assinatura deverá possuir uma situação identificável, como ativa, inativa ou encerrada.
 7. A assinatura deverá registrar a data de início quando for ativada.
 8. Um usuário sem assinatura ativa poderá consultar os planos disponíveis.
 
