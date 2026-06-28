@@ -1,10 +1,10 @@
-# Diagrama de Domínio — Plataforma Musical
+# Diagrama de DomÃ­nio â€” Plataforma Musical
 
 ## 1. Objetivo
 
-Este documento representa as principais entidades, atributos e relacionamentos do domínio da Plataforma Musical.
+Este documento representa as principais entidades, atributos e relacionamentos do domÃ­nio da Plataforma Musical.
 
-O modelo foi elaborado a partir dos casos de uso e das regras de negócio definidas para cadastro, autenticação, catálogo musical, assinaturas, pagamentos, favoritos e listas de reprodução.
+O modelo foi elaborado a partir dos casos de uso e das regras de negÃ³cio definidas para cadastro, autenticaÃ§Ã£o, catÃ¡logo musical, assinaturas, pagamentos, favoritos e listas de reproduÃ§Ã£o.
 
 ## 2. Diagrama
 
@@ -97,7 +97,6 @@ classDiagram
 
     class SituacaoAssinatura {
         <<enumeration>>
-        Pendente
         Ativa
         Inativa
         Encerrada
@@ -134,147 +133,147 @@ classDiagram
 
 ## 3. Relacionamentos
 
-### 3.1 Usuário e assinatura
+### 3.1 UsuÃ¡rio e assinatura
 
-Um usuário poderá possuir várias assinaturas ao longo do tempo, mas somente uma poderá estar ativa.
+Um usuÃ¡rio poderÃ¡ possuir vÃ¡rias assinaturas ao longo do tempo, mas somente uma poderÃ¡ estar ativa.
 
-A assinatura será criada somente quando o gateway de pagamento simulado aprovar a transação.
+A assinatura serÃ¡ criada somente quando o gateway de pagamento simulado aprovar a transaÃ§Ã£o.
 
-Quando uma nova assinatura for aprovada, uma eventual assinatura ativa anterior será encerrada e a nova assinatura passará a representar o plano atual do usuário.
+Quando uma nova assinatura for aprovada, uma eventual assinatura ativa anterior serÃ¡ encerrada e a nova assinatura passarÃ¡ a representar o plano atual do usuÃ¡rio.
 
-Cada assinatura estará relacionada a um único usuário e a um único plano.
+Cada assinatura estarÃ¡ relacionada a um Ãºnico usuÃ¡rio e a um Ãºnico plano.
 
 
 ### 3.2 Plano e assinatura
 
-Um plano poderá ser contratado por vários usuários.
+Um plano poderÃ¡ ser contratado por vÃ¡rios usuÃ¡rios.
 
-Uma assinatura deverá estar vinculada a apenas um plano.
+Uma assinatura deverÃ¡ estar vinculada a apenas um plano.
 
-### 3.3 Transações
+### 3.3 TransaÃ§Ãµes
 
-Uma transação representará uma tentativa de pagamento de um plano.
+Uma transaÃ§Ã£o representarÃ¡ uma tentativa de pagamento de um plano.
 
-Cada transação estará relacionada:
+Cada transaÃ§Ã£o estarÃ¡ relacionada:
 
-* a um usuário;
+* a um usuÃ¡rio;
 * a um plano;
-* ao valor enviado para autorização;
+* ao valor enviado para autorizaÃ§Ã£o;
 * ao resultado devolvido pelo gateway simulado.
 
-As transações aprovadas e negadas permanecerão registradas.
+As transaÃ§Ãµes aprovadas e negadas permanecerÃ£o registradas.
 
-### 3.4 Catálogo musical
+### 3.4 CatÃ¡logo musical
 
-Uma banda poderá possuir vários álbuns.
+Uma banda poderÃ¡ possuir vÃ¡rios Ã¡lbuns.
 
-Cada álbum pertencerá a uma única banda e poderá possuir várias músicas.
+Cada Ã¡lbum pertencerÃ¡ a uma Ãºnica banda e poderÃ¡ possuir vÃ¡rias mÃºsicas.
 
-Cada música pertencerá a apenas um álbum.
+Cada mÃºsica pertencerÃ¡ a apenas um Ã¡lbum.
 
-### 3.5 Músicas favoritas
+### 3.5 MÃºsicas favoritas
 
-O relacionamento entre usuários e músicas será representado pela entidade `MusicaFavorita`.
+O relacionamento entre usuÃ¡rios e mÃºsicas serÃ¡ representado pela entidade `MusicaFavorita`.
 
-A chave composta será formada por:
+A chave composta serÃ¡ formada por:
 
 * `UsuarioId`;
 * `MusicaId`.
 
-Essa configuração impedirá que o mesmo usuário favorite a mesma música mais de uma vez.
+Essa configuraÃ§Ã£o impedirÃ¡ que o mesmo usuÃ¡rio favorite a mesma mÃºsica mais de uma vez.
 
 ### 3.6 Bandas favoritas
 
-O relacionamento entre usuários e bandas será representado pela entidade `BandaFavorita`.
+O relacionamento entre usuÃ¡rios e bandas serÃ¡ representado pela entidade `BandaFavorita`.
 
-A chave composta será formada por:
+A chave composta serÃ¡ formada por:
 
 * `UsuarioId`;
 * `BandaId`.
 
-Essa configuração impedirá que o mesmo usuário favorite a mesma banda mais de uma vez.
+Essa configuraÃ§Ã£o impedirÃ¡ que o mesmo usuÃ¡rio favorite a mesma banda mais de uma vez.
 
-### 3.7 Listas de reprodução
+### 3.7 Listas de reproduÃ§Ã£o
 
-Um usuário poderá criar várias listas de reprodução.
+Um usuÃ¡rio poderÃ¡ criar vÃ¡rias listas de reproduÃ§Ã£o.
 
-Cada lista pertencerá a somente um usuário.
+Cada lista pertencerÃ¡ a somente um usuÃ¡rio.
 
-A associação entre listas e músicas será representada pela entidade `ItemListaReproducao`.
+A associaÃ§Ã£o entre listas e mÃºsicas serÃ¡ representada pela entidade `ItemListaReproducao`.
 
-A chave composta será formada por:
+A chave composta serÃ¡ formada por:
 
 * `ListaReproducaoId`;
 * `MusicaId`.
 
-Essa configuração impedirá que uma música apareça duas vezes na mesma lista.
+Essa configuraÃ§Ã£o impedirÃ¡ que uma mÃºsica apareÃ§a duas vezes na mesma lista.
 
-## 4. Observações técnicas
+## 4. ObservaÃ§Ãµes tÃ©cnicas
 
-1. Os identificadores das entidades principais serão números inteiros gerados pelo banco de dados.
-2. As entidades associativas utilizarão chaves compostas.
-3. O arquivo MP3 não será armazenado no banco de dados.
-4. A entidade `Musica` armazenará somente o caminho relativo do arquivo.
-5. As capas e imagens também serão representadas por seus caminhos.
-6. A senha do usuário não deverá ser armazenada em texto puro.
-7. As enumerações representarão situações controladas pelo domínio.
-8. Os relacionamentos serão configurados posteriormente com o Entity Framework Core.
-9. As restrições de unicidade serão configuradas tanto no domínio quanto no banco de dados.
-10. O gateway de pagamento simulado não aparece como entidade porque representa um serviço da aplicação, e não um dado persistido no domínio.
+1. Os identificadores das entidades principais serÃ£o nÃºmeros inteiros gerados pelo banco de dados.
+2. As entidades associativas utilizarÃ£o chaves compostas.
+3. O arquivo MP3 nÃ£o serÃ¡ armazenado no banco de dados.
+4. A entidade `Musica` armazenarÃ¡ somente o caminho relativo do arquivo.
+5. As capas e imagens tambÃ©m serÃ£o representadas por seus caminhos.
+6. A senha do usuÃ¡rio nÃ£o deverÃ¡ ser armazenada em texto puro.
+7. As enumeraÃ§Ãµes representarÃ£o situaÃ§Ãµes controladas pelo domÃ­nio.
+8. Os relacionamentos serÃ£o configurados posteriormente com o Entity Framework Core.
+9. As restriÃ§Ãµes de unicidade serÃ£o configuradas tanto no domÃ­nio quanto no banco de dados.
+10. O gateway de pagamento simulado nÃ£o aparece como entidade porque representa um serviÃ§o da aplicaÃ§Ã£o, e nÃ£o um dado persistido no domÃ­nio.
 
-## 5. Decisões finais do modelo
+## 5. DecisÃµes finais do modelo
 
-### 5.1 Assinatura e transação
+### 5.1 Assinatura e transaÃ§Ã£o
 
-A entidade `Transacao` estará diretamente relacionada ao usuário e ao plano porque representa uma tentativa de contratação, independentemente de o pagamento ser aprovado ou negado.
+A entidade `Transacao` estarÃ¡ diretamente relacionada ao usuÃ¡rio e ao plano porque representa uma tentativa de contrataÃ§Ã£o, independentemente de o pagamento ser aprovado ou negado.
 
-Uma assinatura será criada somente após uma transação aprovada.
+Uma assinatura serÃ¡ criada somente apÃ³s uma transaÃ§Ã£o aprovada.
 
-Uma transação negada permanecerá registrada, mas não produzirá uma assinatura.
+Uma transaÃ§Ã£o negada permanecerÃ¡ registrada, mas nÃ£o produzirÃ¡ uma assinatura.
 
-### 5.2 Unicidade dos usuários
+### 5.2 Unicidade dos usuÃ¡rios
 
-O endereço de e-mail deverá possuir uma restrição de unicidade no banco de dados.
+O endereÃ§o de e-mail deverÃ¡ possuir uma restriÃ§Ã£o de unicidade no banco de dados.
 
-A aplicação também verificará a existência do e-mail antes de cadastrar um novo usuário.
+A aplicaÃ§Ã£o tambÃ©m verificarÃ¡ a existÃªncia do e-mail antes de cadastrar um novo usuÃ¡rio.
 
-### 5.3 Índices para pesquisa
+### 5.3 Ãndices para pesquisa
 
-Serão criados índices para os campos utilizados com frequência na pesquisa:
+SerÃ£o criados Ã­ndices para os campos utilizados com frequÃªncia na pesquisa:
 
 * nome da banda;
-* título da música.
+* tÃ­tulo da mÃºsica.
 
-Esses índices apoiarão o requisito de desempenho da busca.
+Esses Ã­ndices apoiarÃ£o o requisito de desempenho da busca.
 
 ### 5.4 Favoritos
 
-As entidades `MusicaFavorita` e `BandaFavorita` utilizarão chaves compostas.
+As entidades `MusicaFavorita` e `BandaFavorita` utilizarÃ£o chaves compostas.
 
-Essas chaves impedirão que um usuário favorite o mesmo conteúdo mais de uma vez.
+Essas chaves impedirÃ£o que um usuÃ¡rio favorite o mesmo conteÃºdo mais de uma vez.
 
-### 5.5 Listas de reprodução
+### 5.5 Listas de reproduÃ§Ã£o
 
-A entidade `ItemListaReproducao` utilizará uma chave composta formada pelo identificador da lista e pelo identificador da música.
+A entidade `ItemListaReproducao` utilizarÃ¡ uma chave composta formada pelo identificador da lista e pelo identificador da mÃºsica.
 
-Essa chave impedirá que uma música seja adicionada duas vezes à mesma lista.
+Essa chave impedirÃ¡ que uma mÃºsica seja adicionada duas vezes Ã  mesma lista.
 
-### 5.6 Arquivos de mídia
+### 5.6 Arquivos de mÃ­dia
 
-O conteúdo dos arquivos de música e das imagens não será armazenado no SQL Server.
+O conteÃºdo dos arquivos de mÃºsica e das imagens nÃ£o serÃ¡ armazenado no SQL Server.
 
-Na execução local, os arquivos ficarão dentro do projeto da Web API, e o banco armazenará somente seus caminhos relativos.
+Na execuÃ§Ã£o local, os arquivos ficarÃ£o dentro do projeto da Web API, e o banco armazenarÃ¡ somente seus caminhos relativos.
 
-Em uma arquitetura de implantação no Microsoft Azure, os arquivos poderiam ser transferidos para o Azure Blob Storage, mantendo no Azure SQL Database somente seus endereços ou identificadores.
+Em uma arquitetura de implantaÃ§Ã£o no Microsoft Azure, os arquivos poderiam ser transferidos para o Azure Blob Storage, mantendo no Azure SQL Database somente seus endereÃ§os ou identificadores.
 
-### 5.7 Senha do usuário
+### 5.7 Senha do usuÃ¡rio
 
-A senha não será armazenada em texto puro.
+A senha nÃ£o serÃ¡ armazenada em texto puro.
 
-Mesmo que o login seja simplificado, será armazenado somente o resultado de uma função de hash apropriada para senhas.
+Mesmo que o login seja simplificado, serÃ¡ armazenado somente o resultado de uma funÃ§Ã£o de hash apropriada para senhas.
 
 ### 5.8 Gateway simulado
 
-O gateway não será uma entidade persistida.
+O gateway nÃ£o serÃ¡ uma entidade persistida.
 
-Ele será implementado como um serviço da camada de aplicação, acessado por meio de uma interface, para simular a aprovação ou a negação do pagamento.
+Ele serÃ¡ implementado como um serviÃ§o da camada de aplicaÃ§Ã£o, acessado por meio de uma interface, para simular a aprovaÃ§Ã£o ou a negaÃ§Ã£o do pagamento.

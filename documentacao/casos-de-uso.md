@@ -1,119 +1,119 @@
-# Casos de Uso ó Plataforma Musical
+# Casos de Uso ‚Äî Plataforma Musical
 
 ## 1. Objetivo
 
-Este documento define os atores e os principais casos de uso da Plataforma Musical. A aplicaÁ„o permitir· consultar um cat·logo de bandas, ·lbuns e m˙sicas, criar uma conta, realizar login, contratar um plano de assinatura, favoritar conte˙dos e organizar m˙sicas em listas de reproduÁ„o.
+Este documento define os atores e os principais casos de uso da Plataforma Musical. A aplica√ß√£o permitir√° consultar um cat√°logo de bandas, √°lbuns e m√∫sicas, criar uma conta, realizar login, contratar um plano de assinatura, favoritar conte√∫dos e organizar m√∫sicas em listas de reprodu√ß√£o.
 
 ## 2. Atores
 
 ### 2.1 Visitante
 
-Representa uma pessoa que acessa a aplicaÁ„o sem possuir uma sess„o autenticada.
+Representa uma pessoa que acessa a aplica√ß√£o sem possuir uma sess√£o autenticada.
 
-O visitante poder·:
+O visitante poder√°:
 
-* visualizar a p·gina inicial;
+* visualizar a p√°gina inicial;
 * consultar bandas;
-* consultar ·lbuns;
-* consultar m˙sicas;
-* pesquisar bandas e m˙sicas;
+* consultar √°lbuns;
+* consultar m√∫sicas;
+* pesquisar bandas e m√∫sicas;
 * criar uma conta;
 * realizar login.
 
-### 2.2 Usu·rio autenticado
+### 2.2 Usu√°rio autenticado
 
-Representa uma pessoa cadastrada que realizou login na aplicaÁ„o.
+Representa uma pessoa cadastrada que realizou login na aplica√ß√£o.
 
-O usu·rio autenticado poder·:
+O usu√°rio autenticado poder√°:
 
-* acessar as funcionalidades p˙blicas;
-* consultar os planos disponÌveis;
+* acessar as funcionalidades p√∫blicas;
+* consultar os planos dispon√≠veis;
 * escolher um plano;
-* solicitar a autorizaÁ„o do pagamento;
+* solicitar a autoriza√ß√£o do pagamento;
 * consultar sua assinatura;
-* favoritar e desfavoritar m˙sicas;
-* consultar suas m˙sicas favoritas;
+* favoritar e desfavoritar m√∫sicas;
+* consultar suas m√∫sicas favoritas;
 * favoritar e desfavoritar bandas;
 * consultar suas bandas favoritas;
-* criar listas de reproduÁ„o;
-* visualizar suas listas de reproduÁ„o;
-* adicionar m˙sicas a uma lista;
-* remover m˙sicas de uma lista;
+* criar listas de reprodu√ß√£o;
+* visualizar suas listas de reprodu√ß√£o;
+* adicionar m√∫sicas a uma lista;
+* remover m√∫sicas de uma lista;
 * excluir uma lista;
 * realizar logout.
 
 ### 2.3 Gateway de pagamento simulado
 
-Representa o serviÁo respons·vel por simular a autorizaÁ„o do pagamento de uma assinatura.
+Representa o servi√ßo respons√°vel por simular a autoriza√ß√£o do pagamento de uma assinatura.
 
-O gateway receber·:
+O gateway receber√°:
 
-* o nome do usu·rio;
+* o nome do usu√°rio;
 * o plano escolhido;
 * o valor do plano.
 
-O gateway devolver· um resultado informando se o pagamento foi aprovado ou negado.
+O gateway devolver√° um resultado informando se o pagamento foi aprovado ou negado.
 
 ## 3. Mapa dos casos de uso
 
-| CÛdigo | Caso de uso                       | Ator principal                         |
+| C√≥digo | Caso de uso                       | Ator principal                         |
 | ------ | --------------------------------- | -------------------------------------- |
-| UC01   | Cadastrar usu·rio                 | Visitante                              |
+| UC01   | Cadastrar usu√°rio                 | Visitante                              |
 | UC02   | Realizar login                    | Visitante                              |
-| UC03   | Realizar logout                   | Usu·rio autenticado                    |
+| UC03   | Realizar logout                   | Usu√°rio autenticado                    |
 | UC04   | Visualizar bandas                 | Visitante                              |
 | UC05   | Visualizar detalhes de uma banda  | Visitante                              |
-| UC06   | Visualizar ·lbuns                 | Visitante                              |
-| UC07   | Visualizar detalhes de um ·lbum   | Visitante                              |
-| UC08   | Visualizar m˙sicas                | Visitante                              |
-| UC09   | Pesquisar bandas e m˙sicas        | Visitante                              |
-| UC10   | Visualizar planos                 | Usu·rio autenticado                    |
-| UC11   | Escolher plano de assinatura      | Usu·rio autenticado                    |
-| UC12   | Autorizar pagamento da assinatura | Usu·rio autenticado e gateway simulado |
-| UC13   | Consultar assinatura              | Usu·rio autenticado                    |
-| UC14   | Favoritar m˙sica                  | Usu·rio autenticado                    |
-| UC15   | Desfavoritar m˙sica               | Usu·rio autenticado                    |
-| UC16   | Visualizar m˙sicas favoritas      | Usu·rio autenticado                    |
-| UC17   | Favoritar banda                   | Usu·rio autenticado                    |
-| UC18   | Desfavoritar banda                | Usu·rio autenticado                    |
-| UC19   | Visualizar bandas favoritas       | Usu·rio autenticado                    |
-| UC20   | Criar lista de reproduÁ„o         | Usu·rio autenticado                    |
-| UC21   | Visualizar listas de reproduÁ„o   | Usu·rio autenticado                    |
-| UC22   | Visualizar detalhes de uma lista  | Usu·rio autenticado                    |
-| UC23   | Adicionar m˙sica ‡ lista          | Usu·rio autenticado                    |
-| UC24   | Remover m˙sica da lista           | Usu·rio autenticado                    |
-| UC25   | Excluir lista de reproduÁ„o       | Usu·rio autenticado                    |
+| UC06   | Visualizar √°lbuns                 | Visitante                              |
+| UC07   | Visualizar detalhes de um √°lbum   | Visitante                              |
+| UC08   | Visualizar m√∫sicas                | Visitante                              |
+| UC09   | Pesquisar bandas e m√∫sicas        | Visitante                              |
+| UC10   | Visualizar planos                 | Usu√°rio autenticado                    |
+| UC11   | Escolher plano de assinatura      | Usu√°rio autenticado                    |
+| UC12   | Autorizar pagamento da assinatura | Usu√°rio autenticado e gateway simulado |
+| UC13   | Consultar assinatura              | Usu√°rio autenticado                    |
+| UC14   | Favoritar m√∫sica                  | Usu√°rio autenticado                    |
+| UC15   | Desfavoritar m√∫sica               | Usu√°rio autenticado                    |
+| UC16   | Visualizar m√∫sicas favoritas      | Usu√°rio autenticado                    |
+| UC17   | Favoritar banda                   | Usu√°rio autenticado                    |
+| UC18   | Desfavoritar banda                | Usu√°rio autenticado                    |
+| UC19   | Visualizar bandas favoritas       | Usu√°rio autenticado                    |
+| UC20   | Criar lista de reprodu√ß√£o         | Usu√°rio autenticado                    |
+| UC21   | Visualizar listas de reprodu√ß√£o   | Usu√°rio autenticado                    |
+| UC22   | Visualizar detalhes de uma lista  | Usu√°rio autenticado                    |
+| UC23   | Adicionar m√∫sica √† lista          | Usu√°rio autenticado                    |
+| UC24   | Remover m√∫sica da lista           | Usu√°rio autenticado                    |
+| UC25   | Excluir lista de reprodu√ß√£o       | Usu√°rio autenticado                    |
 
 ## 4. Regras gerais
 
-1. Somente usu·rios autenticados poder„o contratar planos, favoritar conte˙dos e gerenciar listas de reproduÁ„o.
-2. Cada endereÁo de e-mail poder· pertencer a somente um usu·rio.
-3. O login ser· simplificado e utilizar· sess„o.
-4. Uma m˙sica n„o poder· ser adicionada duas vezes aos favoritos do mesmo usu·rio.
-5. Uma banda n„o poder· ser adicionada duas vezes aos favoritos do mesmo usu·rio.
-6. Uma m˙sica n„o poder· aparecer duas vezes na mesma lista de reproduÁ„o.
-7. O usu·rio somente poder· alterar e excluir suas prÛprias listas.
-8. Uma assinatura somente ser· ativada quando o gateway simulado aprovar o pagamento.
-9. Um pagamento negado n„o ativar· a assinatura.
-10. O bot„o de reproduÁ„o ser· apenas visual e n„o executar· o arquivo de ·udio.
-11. Os arquivos de ·udio n„o ser„o armazenados no banco de dados.
-12. O banco armazenar· somente os dados e o caminho relacionado ao arquivo de cada m˙sica.
+1. Somente usu√°rios autenticados poder√£o contratar planos, favoritar conte√∫dos e gerenciar listas de reprodu√ß√£o.
+2. Cada endere√ßo de e-mail poder√° pertencer a somente um usu√°rio.
+3. O login ser√° simplificado e utilizar√° sess√£o.
+4. Uma m√∫sica n√£o poder√° ser adicionada duas vezes aos favoritos do mesmo usu√°rio.
+5. Uma banda n√£o poder√° ser adicionada duas vezes aos favoritos do mesmo usu√°rio.
+6. Uma m√∫sica n√£o poder√° aparecer duas vezes na mesma lista de reprodu√ß√£o.
+7. O usu√°rio somente poder√° alterar e excluir suas pr√≥prias listas.
+8. Uma assinatura somente ser√° ativada quando o gateway simulado aprovar o pagamento.
+9. Um pagamento negado n√£o ativar√° a assinatura.
+10. O bot√£o de reprodu√ß√£o ser√° apenas visual e n√£o executar√° o arquivo de √°udio.
+11. Os arquivos de √°udio n√£o ser√£o armazenados no banco de dados.
+12. O banco armazenar√° somente os dados e o caminho relacionado ao arquivo de cada m√∫sica.
 
 ## 5. Estrutura utilizada no detalhamento
 
-Os casos de uso principais ser„o descritos utilizando:
+Os casos de uso principais ser√£o descritos utilizando:
 
 * **Objetivo:** resultado esperado da funcionalidade;
-* **Ator principal:** respons·vel por iniciar o fluxo;
-* **PrÈ-condiÁıes:** condiÁıes necess·rias antes da execuÁ„o;
-* **Entradas:** informaÁıes fornecidas ao sistema;
-* **Fluxo principal:** sequÍncia esperada quando n„o ocorrem erros;
-* **Fluxos alternativos:** situaÁıes de validaÁ„o, erro ou resultado diferente;
-* **PÛs-condiÁıes:** estado do sistema apÛs a conclus„o.
+* **Ator principal:** respons√°vel por iniciar o fluxo;
+* **Pr√©-condi√ß√µes:** condi√ß√µes necess√°rias antes da execu√ß√£o;
+* **Entradas:** informa√ß√µes fornecidas ao sistema;
+* **Fluxo principal:** sequ√™ncia esperada quando n√£o ocorrem erros;
+* **Fluxos alternativos:** situa√ß√µes de valida√ß√£o, erro ou resultado diferente;
+* **P√≥s-condi√ß√µes:** estado do sistema ap√≥s a conclus√£o.
 
 ---
 
-## 6. UC01 ó Cadastrar usu·rio
+## 6. UC01 ‚Äî Cadastrar usu√°rio
 
 ### Objetivo
 
@@ -123,176 +123,176 @@ Permitir que um visitante crie uma conta na Plataforma Musical.
 
 Visitante.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O visitante n„o precisa estar autenticado.
-* O endereÁo de e-mail informado n„o pode estar cadastrado.
+* O visitante n√£o precisa estar autenticado.
+* O endere√ßo de e-mail informado n√£o pode estar cadastrado.
 
 ### Entradas
 
 * nome;
-* endereÁo de e-mail;
+* endere√ßo de e-mail;
 * senha;
-* confirmaÁ„o da senha.
+* confirma√ß√£o da senha.
 
 ### Fluxo principal
 
-1. O visitante acessa a p·gina de cadastro.
-2. O sistema apresenta o formul·rio de criaÁ„o de conta.
-3. O visitante informa seu nome, e-mail, senha e confirmaÁ„o da senha.
+1. O visitante acessa a p√°gina de cadastro.
+2. O sistema apresenta o formul√°rio de cria√ß√£o de conta.
+3. O visitante informa seu nome, e-mail, senha e confirma√ß√£o da senha.
 4. O sistema valida os dados informados.
-5. O sistema verifica se o endereÁo de e-mail j· est· cadastrado.
-6. O sistema cria o usu·rio.
+5. O sistema verifica se o endere√ßo de e-mail j√° est√° cadastrado.
+6. O sistema cria o usu√°rio.
 7. O sistema informa que a conta foi criada com sucesso.
-8. O visitante È direcionado para a p·gina de login.
+8. O visitante √© direcionado para a p√°gina de login.
 
 ### Fluxos alternativos
 
-#### Dados obrigatÛrios n„o informados
+#### Dados obrigat√≥rios n√£o informados
 
-1. O visitante envia o formul·rio sem preencher um ou mais campos obrigatÛrios.
-2. O sistema n„o realiza o cadastro.
+1. O visitante envia o formul√°rio sem preencher um ou mais campos obrigat√≥rios.
+2. O sistema n√£o realiza o cadastro.
 3. O sistema apresenta mensagens indicando os campos que precisam ser preenchidos.
 
-#### E-mail inv·lido
+#### E-mail inv√°lido
 
-1. O visitante informa um endereÁo de e-mail em formato inv·lido.
-2. O sistema n„o realiza o cadastro.
-3. O sistema informa que o endereÁo de e-mail È inv·lido.
+1. O visitante informa um endere√ßo de e-mail em formato inv√°lido.
+2. O sistema n√£o realiza o cadastro.
+3. O sistema informa que o endere√ßo de e-mail √© inv√°lido.
 
-#### E-mail j· cadastrado
+#### E-mail j√° cadastrado
 
-1. O sistema identifica que o endereÁo de e-mail j· pertence a outro usu·rio.
-2. O cadastro n„o È realizado.
-3. O sistema informa que j· existe uma conta utilizando o e-mail informado.
+1. O sistema identifica que o endere√ßo de e-mail j√° pertence a outro usu√°rio.
+2. O cadastro n√£o √© realizado.
+3. O sistema informa que j√° existe uma conta utilizando o e-mail informado.
 
 #### Senhas diferentes
 
-1. A senha e a confirmaÁ„o da senha possuem valores diferentes.
-2. O cadastro n„o È realizado.
+1. A senha e a confirma√ß√£o da senha possuem valores diferentes.
+2. O cadastro n√£o √© realizado.
 3. O sistema informa que as senhas precisam ser iguais.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Um novo usu·rio È armazenado no banco de dados.
-* O e-mail do usu·rio n„o poder· ser utilizado em outro cadastro.
-* O usu·rio ainda precisar· realizar login para acessar as funcionalidades privadas.
+* Um novo usu√°rio √© armazenado no banco de dados.
+* O e-mail do usu√°rio n√£o poder√° ser utilizado em outro cadastro.
+* O usu√°rio ainda precisar√° realizar login para acessar as funcionalidades privadas.
 
 ---
 
-## 7. UC02 ó Realizar login
+## 7. UC02 ‚Äî Realizar login
 
 ### Objetivo
 
-Identificar um usu·rio cadastrado e criar uma sess„o autenticada.
+Identificar um usu√°rio cadastrado e criar uma sess√£o autenticada.
 
 ### Ator principal
 
 Visitante.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve possuir uma conta cadastrada.
-* O visitante n„o deve possuir uma sess„o autenticada ativa.
+* O usu√°rio deve possuir uma conta cadastrada.
+* O visitante n√£o deve possuir uma sess√£o autenticada ativa.
 
 ### Entradas
 
-* endereÁo de e-mail;
+* endere√ßo de e-mail;
 * senha.
 
 ### Fluxo principal
 
-1. O visitante acessa a p·gina de login.
-2. O sistema apresenta o formul·rio de autenticaÁ„o.
+1. O visitante acessa a p√°gina de login.
+2. O sistema apresenta o formul√°rio de autentica√ß√£o.
 3. O visitante informa o e-mail e a senha.
-4. O sistema localiza o usu·rio pelo endereÁo de e-mail.
+4. O sistema localiza o usu√°rio pelo endere√ßo de e-mail.
 5. O sistema verifica os dados informados.
-6. O sistema cria uma sess„o para o usu·rio.
-7. O sistema armazena na sess„o o identificador e o nome do usu·rio.
-8. O usu·rio È direcionado para a p·gina inicial.
-9. O menu passa a apresentar as opÁıes disponÌveis para usu·rios autenticados.
+6. O sistema cria uma sess√£o para o usu√°rio.
+7. O sistema armazena na sess√£o o identificador e o nome do usu√°rio.
+8. O usu√°rio √© direcionado para a p√°gina inicial.
+9. O menu passa a apresentar as op√ß√µes dispon√≠veis para usu√°rios autenticados.
 
 ### Fluxos alternativos
 
-#### Usu·rio n„o encontrado
+#### Usu√°rio n√£o encontrado
 
-1. O sistema n„o localiza uma conta com o e-mail informado.
-2. A sess„o n„o È criada.
-3. O sistema apresenta uma mensagem informando que o e-mail ou a senha s„o inv·lidos.
+1. O sistema n√£o localiza uma conta com o e-mail informado.
+2. A sess√£o n√£o √© criada.
+3. O sistema apresenta uma mensagem informando que o e-mail ou a senha s√£o inv√°lidos.
 
-#### Senha inv·lida
+#### Senha inv√°lida
 
-1. O sistema localiza o usu·rio, mas a senha informada n„o corresponde ‡ senha cadastrada.
-2. A sess„o n„o È criada.
-3. O sistema apresenta uma mensagem informando que o e-mail ou a senha s„o inv·lidos.
+1. O sistema localiza o usu√°rio, mas a senha informada n√£o corresponde √† senha cadastrada.
+2. A sess√£o n√£o √© criada.
+3. O sistema apresenta uma mensagem informando que o e-mail ou a senha s√£o inv√°lidos.
 
-#### Dados n„o informados
+#### Dados n√£o informados
 
 1. O visitante deixa o e-mail ou a senha em branco.
-2. O formul·rio n„o È processado.
-3. O sistema apresenta uma mensagem de validaÁ„o.
+2. O formul√°rio n√£o √© processado.
+3. O sistema apresenta uma mensagem de valida√ß√£o.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Uma sess„o autenticada È criada.
-* O sistema consegue identificar o usu·rio atual.
-* O usu·rio poder· acessar assinatura, favoritos e listas de reproduÁ„o.
+* Uma sess√£o autenticada √© criada.
+* O sistema consegue identificar o usu√°rio atual.
+* O usu√°rio poder√° acessar assinatura, favoritos e listas de reprodu√ß√£o.
 
 ---
 
-## 8. UC03 ó Realizar logout
+## 8. UC03 ‚Äî Realizar logout
 
 ### Objetivo
 
-Encerrar a sess„o do usu·rio autenticado.
+Encerrar a sess√£o do usu√°rio autenticado.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* Deve existir uma sess„o autenticada ativa.
+* Deve existir uma sess√£o autenticada ativa.
 
 ### Entradas
 
-N„o existem entradas obrigatÛrias.
+N√£o existem entradas obrigat√≥rias.
 
 ### Fluxo principal
 
-1. O usu·rio seleciona a opÁ„o de logout.
-2. O sistema encerra a sess„o atual.
-3. Os dados do usu·rio s„o removidos da sess„o.
-4. O usu·rio È direcionado para a p·gina inicial.
-5. O menu volta a apresentar somente as opÁıes p˙blicas.
+1. O usu√°rio seleciona a op√ß√£o de logout.
+2. O sistema encerra a sess√£o atual.
+3. Os dados do usu√°rio s√£o removidos da sess√£o.
+4. O usu√°rio √© direcionado para a p√°gina inicial.
+5. O menu volta a apresentar somente as op√ß√µes p√∫blicas.
 
 ### Fluxos alternativos
 
-#### Sess„o j· encerrada
+#### Sess√£o j√° encerrada
 
-1. O sistema n„o encontra uma sess„o autenticada.
-2. O usu·rio È direcionado para a p·gina inicial.
+1. O sistema n√£o encontra uma sess√£o autenticada.
+2. O usu√°rio √© direcionado para a p√°gina inicial.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* O usu·rio deixa de estar autenticado.
-* As p·ginas privadas deixam de estar disponÌveis.
+* O usu√°rio deixa de estar autenticado.
+* As p√°ginas privadas deixam de estar dispon√≠veis.
 
 ---
 
-## 9. UC09 ó Pesquisar bandas e m˙sicas
+## 9. UC09 ‚Äî Pesquisar bandas e m√∫sicas
 
 ### Objetivo
 
-Permitir que visitantes e usu·rios autenticados encontrem bandas e m˙sicas pelo campo de pesquisa do site.
+Permitir que visitantes e usu√°rios autenticados encontrem bandas e m√∫sicas pelo campo de pesquisa do site.
 
 ### Ator principal
 
-Visitante ou usu·rio autenticado.
+Visitante ou usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O cat·logo deve possuir bandas e m˙sicas cadastradas.
+* O cat√°logo deve possuir bandas e m√∫sicas cadastradas.
 
 ### Entradas
 
@@ -300,115 +300,115 @@ Visitante ou usu·rio autenticado.
 
 ### Fluxo principal
 
-1. O usu·rio localiza o campo de pesquisa no cabeÁalho do site.
-2. O usu·rio informa um termo.
-3. O usu·rio seleciona a opÁ„o de buscar.
+1. O usu√°rio localiza o campo de pesquisa no cabe√ßalho do site.
+2. O usu√°rio informa um termo.
+3. O usu√°rio seleciona a op√ß√£o de buscar.
 4. O frontend envia o termo para a Web API.
 5. A API consulta bandas cujos nomes correspondam ao termo informado.
-6. A API consulta m˙sicas cujos tÌtulos correspondam ao termo informado.
+6. A API consulta m√∫sicas cujos t√≠tulos correspondam ao termo informado.
 7. A API devolve os resultados encontrados.
-8. O sistema apresenta os resultados separados entre bandas e m˙sicas.
+8. O sistema apresenta os resultados separados entre bandas e m√∫sicas.
 
 ### Fluxos alternativos
 
 #### Termo vazio
 
-1. O usu·rio tenta pesquisar sem informar um termo.
-2. O sistema n„o realiza a consulta.
+1. O usu√°rio tenta pesquisar sem informar um termo.
+2. O sistema n√£o realiza a consulta.
 3. O sistema solicita que seja informado um termo de pesquisa.
 
 #### Nenhum resultado encontrado
 
-1. A API n„o encontra bandas nem m˙sicas correspondentes.
+1. A API n√£o encontra bandas nem m√∫sicas correspondentes.
 2. O sistema apresenta uma mensagem informando que nenhum resultado foi encontrado.
 
 #### Apenas bandas encontradas
 
-1. A API encontra bandas, mas n„o encontra m˙sicas.
-2. O sistema apresenta somente a seÁ„o de bandas encontradas.
+1. A API encontra bandas, mas n√£o encontra m√∫sicas.
+2. O sistema apresenta somente a se√ß√£o de bandas encontradas.
 
-#### Apenas m˙sicas encontradas
+#### Apenas m√∫sicas encontradas
 
-1. A API encontra m˙sicas, mas n„o encontra bandas.
-2. O sistema apresenta somente a seÁ„o de m˙sicas encontradas.
+1. A API encontra m√∫sicas, mas n√£o encontra bandas.
+2. O sistema apresenta somente a se√ß√£o de m√∫sicas encontradas.
 
 ### Requisitos de desempenho
 
 * A consulta deve ser executada diretamente no banco de dados.
-* Consultas somente para leitura dever„o utilizar `AsNoTracking()`.
-* Os campos utilizados na pesquisa dever„o possuir Ìndices quando apropriado.
-* A busca dever· retornar somente a quantidade necess·ria de registros.
-* A consulta dever· ser assÌncrona.
-* N„o dever„o ser carregadas todas as m˙sicas e bandas para depois filtr·-las em memÛria.
+* Consultas somente para leitura dever√£o utilizar `AsNoTracking()`.
+* Os campos utilizados na pesquisa dever√£o possuir √≠ndices quando apropriado.
+* A busca dever√° retornar somente a quantidade necess√°ria de registros.
+* A consulta dever√° ser ass√≠ncrona.
+* N√£o dever√£o ser carregadas todas as m√∫sicas e bandas para depois filtr√°-las em mem√≥ria.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum dado È alterado.
-* O usu·rio recebe os resultados relacionados ao termo pesquisado.
+* Nenhum dado √© alterado.
+* O usu√°rio recebe os resultados relacionados ao termo pesquisado.
 
 ---
 
-## 10. UC10 ó Visualizar planos
+## 10. UC10 ‚Äî Visualizar planos
 
 ### Objetivo
 
-Apresentar ao usu·rio autenticado os planos de assinatura disponÌveis.
+Apresentar ao usu√°rio autenticado os planos de assinatura dispon√≠veis.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * Devem existir planos ativos cadastrados.
 
 ### Entradas
 
-N„o existem entradas obrigatÛrias.
+N√£o existem entradas obrigat√≥rias.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a p·gina de planos.
-2. O frontend solicita os planos ativos ‡ Web API.
-3. A API consulta os planos disponÌveis.
+1. O usu√°rio acessa a p√°gina de planos.
+2. O frontend solicita os planos ativos √† Web API.
+3. A API consulta os planos dispon√≠veis.
 4. A API retorna os planos encontrados.
-5. O sistema apresenta nome, descriÁ„o, valor e demais caracterÌsticas de cada plano.
-6. O usu·rio poder· selecionar um plano.
+5. O sistema apresenta nome, descri√ß√£o, valor e demais caracter√≠sticas de cada plano.
+6. O usu√°rio poder√° selecionar um plano.
 
 ### Fluxos alternativos
 
-#### Usu·rio n„o autenticado
+#### Usu√°rio n√£o autenticado
 
-1. Um visitante tenta acessar a p·gina de planos.
-2. O sistema impede o acesso ‡ contrataÁ„o.
-3. O visitante È direcionado para a p·gina de login.
+1. Um visitante tenta acessar a p√°gina de planos.
+2. O sistema impede o acesso √† contrata√ß√£o.
+3. O visitante √© direcionado para a p√°gina de login.
 
-#### Nenhum plano disponÌvel
+#### Nenhum plano dispon√≠vel
 
-1. A API n„o encontra planos ativos.
-2. O sistema informa que n„o existem planos disponÌveis naquele momento.
+1. A API n√£o encontra planos ativos.
+2. O sistema informa que n√£o existem planos dispon√≠veis naquele momento.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum plano È contratado somente pela visualizaÁ„o.
-* O usu·rio poder· iniciar o processo de escolha de um plano.
+* Nenhum plano √© contratado somente pela visualiza√ß√£o.
+* O usu√°rio poder√° iniciar o processo de escolha de um plano.
 
 ---
 
-## 11. UC11 ó Escolher plano de assinatura
+## 11. UC11 ‚Äî Escolher plano de assinatura
 
 ### Objetivo
 
-Permitir que o usu·rio selecione o plano que deseja contratar.
+Permitir que o usu√°rio selecione o plano que deseja contratar.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * O plano deve existir.
 * O plano deve estar ativo.
 
@@ -418,1015 +418,1015 @@ Usu·rio autenticado.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a p·gina de planos.
-2. O usu·rio seleciona um plano.
+1. O usu√°rio acessa a p√°gina de planos.
+2. O usu√°rio seleciona um plano.
 3. O frontend envia o identificador do plano para a Web API.
-4. A API identifica o usu·rio atual.
+4. A API identifica o usu√°rio atual.
 5. A API consulta o plano escolhido.
-6. O sistema apresenta uma confirmaÁ„o contendo:
+6. O sistema apresenta uma confirma√ß√£o contendo:
 
-   * nome do usu·rio;
+   * nome do usu√°rio;
    * nome do plano;
    * valor do plano.
-7. O usu·rio confirma que deseja continuar.
-8. O sistema inicia o caso de uso de autorizaÁ„o do pagamento.
+7. O usu√°rio confirma que deseja continuar.
+8. O sistema inicia o caso de uso de autoriza√ß√£o do pagamento.
 
 ### Fluxos alternativos
 
-#### Plano n„o encontrado
+#### Plano n√£o encontrado
 
-1. A API n„o localiza o plano informado.
-2. O processo n„o continua.
-3. O sistema informa que o plano n„o foi encontrado.
+1. A API n√£o localiza o plano informado.
+2. O processo n√£o continua.
+3. O sistema informa que o plano n√£o foi encontrado.
 
 #### Plano inativo
 
-1. A API identifica que o plano n„o est· disponÌvel para contrataÁ„o.
-2. O processo n„o continua.
-3. O sistema informa que o plano n„o pode ser contratado.
+1. A API identifica que o plano n√£o est√° dispon√≠vel para contrata√ß√£o.
+2. O processo n√£o continua.
+3. O sistema informa que o plano n√£o pode ser contratado.
 
-#### Usu·rio cancela
+#### Usu√°rio cancela
 
-1. O usu·rio n„o confirma a contrataÁ„o.
-2. Nenhuma transaÁ„o È criada.
-3. Nenhuma assinatura È ativada.
-4. O usu·rio retorna para a listagem de planos.
+1. O usu√°rio n√£o confirma a contrata√ß√£o.
+2. Nenhuma transa√ß√£o √© criada.
+3. Nenhuma assinatura √© ativada.
+4. O usu√°rio retorna para a listagem de planos.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Quando confirmado, o plano selecionado fica disponÌvel para a solicitaÁ„o de autorizaÁ„o.
-* A assinatura ainda n„o estar· ativa antes da aprovaÁ„o do pagamento.
+* Quando confirmado, o plano selecionado fica dispon√≠vel para a solicita√ß√£o de autoriza√ß√£o.
+* A assinatura ainda n√£o estar√° ativa antes da aprova√ß√£o do pagamento.
 
 ---
 
-## 12. UC12 ó Autorizar pagamento da assinatura
+## 12. UC12 ‚Äî Autorizar pagamento da assinatura
 
 ### Objetivo
 
-Simular o envio dos dados da assinatura para um gateway de pagamento, que poder· aprovar ou negar a solicitaÁ„o.
+Simular o envio dos dados da assinatura para um gateway de pagamento, que poder√° aprovar ou negar a solicita√ß√£o.
 
 ### Atores
 
-* usu·rio autenticado;
+* usu√°rio autenticado;
 * gateway de pagamento simulado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
-* O usu·rio deve ter escolhido um plano v·lido e ativo.
-* O processo de contrataÁ„o deve ter sido confirmado.
+* O usu√°rio deve estar autenticado.
+* O usu√°rio deve ter escolhido um plano v√°lido e ativo.
+* O processo de contrata√ß√£o deve ter sido confirmado.
 
 ### Entradas enviadas ao gateway
 
-* nome do usu·rio;
+* nome do usu√°rio;
 * nome do plano;
 * valor do plano.
 
-### Fluxo principal ó pagamento aprovado
+### Fluxo principal ‚Äî pagamento aprovado
 
-1. O sistema cria uma solicitaÁ„o de autorizaÁ„o.
-2. A solicitaÁ„o recebe o nome do usu·rio.
-3. A solicitaÁ„o recebe o nome do plano.
-4. A solicitaÁ„o recebe o valor do plano.
-5. O serviÁo da aplicaÁ„o envia os dados ao gateway simulado.
-6. O gateway processa a solicitaÁ„o.
-7. O gateway devolve um resultado de aprovaÁ„o.
-8. O sistema registra a transaÁ„o como aprovada.
-9. O sistema cria ou atualiza a assinatura do usu·rio.
-10. A assinatura recebe a situaÁ„o ativa.
-11. O sistema apresenta a confirmaÁ„o da contrataÁ„o.
+1. O sistema cria uma solicita√ß√£o de autoriza√ß√£o.
+2. A solicita√ß√£o recebe o nome do usu√°rio.
+3. A solicita√ß√£o recebe o nome do plano.
+4. A solicita√ß√£o recebe o valor do plano.
+5. O servi√ßo da aplica√ß√£o envia os dados ao gateway simulado.
+6. O gateway processa a solicita√ß√£o.
+7. O gateway devolve um resultado de aprova√ß√£o.
+8. O sistema registra a transa√ß√£o como aprovada.
+9. O sistema cria ou atualiza a assinatura do usu√°rio.
+10. A assinatura recebe a situa√ß√£o ativa.
+11. O sistema apresenta a confirma√ß√£o da contrata√ß√£o.
 
-### Fluxo alternativo ó pagamento negado
+### Fluxo alternativo ‚Äî pagamento negado
 
-1. O sistema envia a solicitaÁ„o ao gateway simulado.
-2. O gateway devolve um resultado de negaÁ„o.
-3. O sistema registra a transaÁ„o como negada.
-4. A assinatura n„o È ativada.
-5. O sistema apresenta uma mensagem informando que o pagamento n„o foi autorizado.
+1. O sistema envia a solicita√ß√£o ao gateway simulado.
+2. O gateway devolve um resultado de nega√ß√£o.
+3. O sistema registra a transa√ß√£o como negada.
+4. A assinatura n√£o √© ativada.
+5. O sistema apresenta uma mensagem informando que o pagamento n√£o foi autorizado.
 
 ### Fluxos alternativos adicionais
 
-#### Usu·rio n„o encontrado
+#### Usu√°rio n√£o encontrado
 
-1. O sistema n„o consegue localizar o usu·rio relacionado ‡ solicitaÁ„o.
-2. O gateway n„o È acionado.
-3. A transaÁ„o n„o È criada.
-4. O sistema informa que n„o foi possÌvel identificar o usu·rio.
+1. O sistema n√£o consegue localizar o usu√°rio relacionado √† solicita√ß√£o.
+2. O gateway n√£o √© acionado.
+3. A transa√ß√£o n√£o √© criada.
+4. O sistema informa que n√£o foi poss√≠vel identificar o usu√°rio.
 
-#### Plano n„o encontrado
+#### Plano n√£o encontrado
 
-1. O sistema n„o localiza o plano selecionado.
-2. O gateway n„o È acionado.
-3. O sistema informa que o plano n„o est· disponÌvel.
+1. O sistema n√£o localiza o plano selecionado.
+2. O gateway n√£o √© acionado.
+3. O sistema informa que o plano n√£o est√° dispon√≠vel.
 
-#### Valor inv·lido
+#### Valor inv√°lido
 
-1. O valor do plano È menor ou igual a zero.
-2. O gateway n„o È acionado.
-3. O sistema informa que a solicitaÁ„o possui um valor inv·lido.
+1. O valor do plano √© menor ou igual a zero.
+2. O gateway n√£o √© acionado.
+3. O sistema informa que a solicita√ß√£o possui um valor inv√°lido.
 
-#### Falha durante a simulaÁ„o
+#### Falha durante a simula√ß√£o
 
 1. O gateway simulado apresenta uma falha inesperada.
-2. A assinatura n„o È ativada.
-3. O sistema informa que n„o foi possÌvel processar a autorizaÁ„o.
+2. A assinatura n√£o √© ativada.
+3. O sistema informa que n√£o foi poss√≠vel processar a autoriza√ß√£o.
 
 ### Regras
 
-1. A assinatura somente poder· ser ativada apÛs um resultado de aprovaÁ„o.
-2. Uma transaÁ„o negada dever· permanecer registrada para demonstrar a tentativa.
-3. O resultado dever· possuir uma mensagem explicativa.
-4. Uma aprovaÁ„o poder· possuir um cÛdigo de autorizaÁ„o simulado.
-5. O sistema dever· permitir demonstrar pagamentos aprovados e negados de maneira previsÌvel.
-6. A regra exata utilizada pelo gateway para aprovar ou negar ser· definida durante a implementaÁ„o do serviÁo simulado.
+1. A assinatura somente poder√° ser ativada ap√≥s um resultado de aprova√ß√£o.
+2. Uma transa√ß√£o negada dever√° permanecer registrada para demonstrar a tentativa.
+3. O resultado dever√° possuir uma mensagem explicativa.
+4. Uma aprova√ß√£o poder√° possuir um c√≥digo de autoriza√ß√£o simulado.
+5. O sistema dever√° permitir demonstrar pagamentos aprovados e negados de maneira previs√≠vel.
+6. A regra exata utilizada pelo gateway para aprovar ou negar ser√° definida durante a implementa√ß√£o do servi√ßo simulado.
 
-### PÛs-condiÁıes em caso de aprovaÁ„o
+### P√≥s-condi√ß√µes em caso de aprova√ß√£o
 
-* A transaÁ„o fica registrada como aprovada.
+* A transa√ß√£o fica registrada como aprovada.
 * A assinatura fica ativa.
-* O usu·rio passa a possuir o plano escolhido.
+* O usu√°rio passa a possuir o plano escolhido.
 
-### PÛs-condiÁıes em caso de negaÁ„o
+### P√≥s-condi√ß√µes em caso de nega√ß√£o
 
-* A transaÁ„o fica registrada como negada.
-* A assinatura n„o fica ativa.
-* O usu·rio poder· realizar uma nova tentativa.
+* A transa√ß√£o fica registrada como negada.
+* A assinatura n√£o fica ativa.
+* O usu√°rio poder√° realizar uma nova tentativa.
 
 ---
 
-## 13. UC13 ó Consultar assinatura
+## 13. UC13 ‚Äî Consultar assinatura
 
 ### Objetivo
 
-Permitir que o usu·rio consulte a situaÁ„o de sua assinatura.
+Permitir que o usu√°rio consulte a situa√ß√£o de sua assinatura.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 
 ### Entradas
 
-N„o existem entradas obrigatÛrias.
+N√£o existem entradas obrigat√≥rias.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a p·gina ìMinha assinaturaî.
-2. O frontend solicita os dados da assinatura ‡ Web API.
-3. A API identifica o usu·rio atual.
-4. A API consulta a assinatura do usu·rio.
+1. O usu√°rio acessa a p√°gina ‚ÄúMinha assinatura‚Äù.
+2. O frontend solicita os dados da assinatura √† Web API.
+3. A API identifica o usu√°rio atual.
+4. A API consulta a assinatura do usu√°rio.
 5. A API retorna os dados encontrados.
 6. O sistema apresenta:
 
    * nome do plano;
    * valor;
-   * situaÁ„o da assinatura;
-   * data de inÌcio;
-   * informaÁıes da ˙ltima transaÁ„o relacionada.
+   * situa√ß√£o da assinatura;
+   * data de in√≠cio;
+   * informa√ß√µes da √∫ltima transa√ß√£o relacionada.
 
 ### Fluxos alternativos
 
-#### Usu·rio sem assinatura
+#### Usu√°rio sem assinatura
 
-1. A API n„o encontra uma assinatura para o usu·rio.
-2. O sistema informa que o usu·rio ainda n„o possui um plano ativo.
-3. O sistema apresenta uma opÁ„o para visualizar os planos disponÌveis.
+1. A API n√£o encontra uma assinatura para o usu√°rio.
+2. O sistema informa que o usu√°rio ainda n√£o possui um plano ativo.
+3. O sistema apresenta uma op√ß√£o para visualizar os planos dispon√≠veis.
 
-#### ⁄ltimo pagamento negado
+#### √öltimo pagamento negado
 
 1. O sistema encontra uma tentativa de pagamento negada.
 2. A assinatura permanece inativa.
-3. O sistema apresenta a situaÁ„o da tentativa e uma opÁ„o para realizar uma nova contrataÁ„o.
+3. O sistema apresenta a situa√ß√£o da tentativa e uma op√ß√£o para realizar uma nova contrata√ß√£o.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum dado È alterado.
-* O usu·rio recebe informaÁıes atualizadas sobre sua assinatura.
+* Nenhum dado √© alterado.
+* O usu√°rio recebe informa√ß√µes atualizadas sobre sua assinatura.
 
-## 14. UC14 ó Favoritar m˙sica
+## 14. UC14 ‚Äî Favoritar m√∫sica
 
 ### Objetivo
 
-Permitir que o usu·rio autenticado adicione uma m˙sica ‡ sua coleÁ„o de m˙sicas favoritas.
+Permitir que o usu√°rio autenticado adicione uma m√∫sica √† sua cole√ß√£o de m√∫sicas favoritas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
-* A m˙sica deve existir no cat·logo.
-* A m˙sica ainda n„o deve estar entre as favoritas do usu·rio.
+* O usu√°rio deve estar autenticado.
+* A m√∫sica deve existir no cat√°logo.
+* A m√∫sica ainda n√£o deve estar entre as favoritas do usu√°rio.
 
 ### Entradas
 
-* identificador da m˙sica;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador da m√∫sica;
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa uma p·gina que apresenta uma m˙sica.
-2. O usu·rio seleciona a opÁ„o de favoritar.
-3. O frontend identifica o usu·rio atual por meio da sess„o.
-4. O frontend envia para a Web API o identificador do usu·rio e o identificador da m˙sica.
-5. A API verifica se o usu·rio existe.
-6. A API verifica se a m˙sica existe.
-7. A API verifica se a m˙sica j· est· entre as favoritas do usu·rio.
-8. O sistema registra a m˙sica como favorita.
-9. O sistema apresenta uma mensagem de confirmaÁ„o.
-10. O bot„o relacionado ‡ m˙sica passa a indicar que ela est· favoritada.
+1. O usu√°rio acessa uma p√°gina que apresenta uma m√∫sica.
+2. O usu√°rio seleciona a op√ß√£o de favoritar.
+3. O frontend identifica o usu√°rio atual por meio da sess√£o.
+4. O frontend envia para a Web API o identificador do usu√°rio e o identificador da m√∫sica.
+5. A API verifica se o usu√°rio existe.
+6. A API verifica se a m√∫sica existe.
+7. A API verifica se a m√∫sica j√° est√° entre as favoritas do usu√°rio.
+8. O sistema registra a m√∫sica como favorita.
+9. O sistema apresenta uma mensagem de confirma√ß√£o.
+10. O bot√£o relacionado √† m√∫sica passa a indicar que ela est√° favoritada.
 
 ### Fluxos alternativos
 
-#### Usu·rio n„o autenticado
+#### Usu√°rio n√£o autenticado
 
-1. Um visitante tenta favoritar uma m˙sica.
-2. O sistema n„o realiza a operaÁ„o.
-3. O visitante È direcionado para a p·gina de login.
+1. Um visitante tenta favoritar uma m√∫sica.
+2. O sistema n√£o realiza a opera√ß√£o.
+3. O visitante √© direcionado para a p√°gina de login.
 
-#### M˙sica n„o encontrada
+#### M√∫sica n√£o encontrada
 
-1. A API n„o localiza a m˙sica informada.
-2. Nenhum favorito È criado.
-3. O sistema informa que a m˙sica n„o foi encontrada.
+1. A API n√£o localiza a m√∫sica informada.
+2. Nenhum favorito √© criado.
+3. O sistema informa que a m√∫sica n√£o foi encontrada.
 
-#### M˙sica j· favoritada
+#### M√∫sica j√° favoritada
 
-1. A API identifica que a m˙sica j· est· entre as favoritas do usu·rio.
-2. Um novo registro n„o È criado.
-3. O sistema informa que a m˙sica j· est· favoritada.
+1. A API identifica que a m√∫sica j√° est√° entre as favoritas do usu√°rio.
+2. Um novo registro n√£o √© criado.
+3. O sistema informa que a m√∫sica j√° est√° favoritada.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* A m˙sica passa a aparecer na seÁ„o de m˙sicas favoritas do usu·rio.
-* Outros usu·rios n„o s„o afetados.
+* A m√∫sica passa a aparecer na se√ß√£o de m√∫sicas favoritas do usu√°rio.
+* Outros usu√°rios n√£o s√£o afetados.
 
 ---
 
-## 15. UC15 ó Desfavoritar m˙sica
+## 15. UC15 ‚Äî Desfavoritar m√∫sica
 
 ### Objetivo
 
-Permitir que o usu·rio remova uma m˙sica de sua coleÁ„o de favoritas.
+Permitir que o usu√°rio remova uma m√∫sica de sua cole√ß√£o de favoritas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
-* A m˙sica deve estar entre as favoritas do usu·rio.
+* O usu√°rio deve estar autenticado.
+* A m√∫sica deve estar entre as favoritas do usu√°rio.
 
 ### Entradas
 
-* identificador da m˙sica;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador da m√∫sica;
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio localiza uma m˙sica que est· marcada como favorita.
-2. O usu·rio seleciona a opÁ„o de desfavoritar.
-3. O frontend envia os identificadores do usu·rio e da m˙sica para a Web API.
+1. O usu√°rio localiza uma m√∫sica que est√° marcada como favorita.
+2. O usu√°rio seleciona a op√ß√£o de desfavoritar.
+3. O frontend envia os identificadores do usu√°rio e da m√∫sica para a Web API.
 4. A API localiza o registro de favorito.
 5. O sistema remove o registro.
-6. O sistema apresenta uma mensagem de confirmaÁ„o.
-7. O bot„o da m˙sica volta a apresentar a opÁ„o de favoritar.
+6. O sistema apresenta uma mensagem de confirma√ß√£o.
+7. O bot√£o da m√∫sica volta a apresentar a op√ß√£o de favoritar.
 
 ### Fluxos alternativos
 
-#### Favorito n„o encontrado
+#### Favorito n√£o encontrado
 
-1. A API n„o encontra a m˙sica entre as favoritas do usu·rio.
-2. Nenhuma alteraÁ„o È realizada.
-3. O sistema informa que a m˙sica n„o estava favoritada.
+1. A API n√£o encontra a m√∫sica entre as favoritas do usu√°rio.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O sistema informa que a m√∫sica n√£o estava favoritada.
 
-#### M˙sica n„o encontrada
+#### M√∫sica n√£o encontrada
 
-1. A m˙sica informada n„o existe.
-2. Nenhuma alteraÁ„o È realizada.
-3. O sistema informa que a m˙sica n„o foi encontrada.
+1. A m√∫sica informada n√£o existe.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O sistema informa que a m√∫sica n√£o foi encontrada.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* A m˙sica deixa de aparecer na seÁ„o de m˙sicas favoritas do usu·rio.
-* A m˙sica continua existindo normalmente no cat·logo.
+* A m√∫sica deixa de aparecer na se√ß√£o de m√∫sicas favoritas do usu√°rio.
+* A m√∫sica continua existindo normalmente no cat√°logo.
 
 ---
 
-## 16. UC16 ó Visualizar m˙sicas favoritas
+## 16. UC16 ‚Äî Visualizar m√∫sicas favoritas
 
 ### Objetivo
 
-Permitir que o usu·rio consulte todas as m˙sicas que marcou como favoritas.
+Permitir que o usu√°rio consulte todas as m√∫sicas que marcou como favoritas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 
 ### Entradas
 
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a p·gina ìM˙sicas favoritasî.
-2. O frontend identifica o usu·rio atual.
-3. O frontend solicita ‡ Web API as m˙sicas favoritas daquele usu·rio.
+1. O usu√°rio acessa a p√°gina ‚ÄúM√∫sicas favoritas‚Äù.
+2. O frontend identifica o usu√°rio atual.
+3. O frontend solicita √† Web API as m√∫sicas favoritas daquele usu√°rio.
 4. A API consulta os favoritos no banco de dados.
-5. A API retorna os dados das m˙sicas encontradas.
-6. O sistema apresenta cada m˙sica com:
+5. A API retorna os dados das m√∫sicas encontradas.
+6. O sistema apresenta cada m√∫sica com:
 
-   * tÌtulo;
-   * ·lbum;
+   * t√≠tulo;
+   * √°lbum;
    * banda;
    * capa;
-   * bot„o visual de reproduÁ„o;
-   * opÁ„o para remover dos favoritos.
+   * bot√£o visual de reprodu√ß√£o;
+   * op√ß√£o para remover dos favoritos.
 
 ### Fluxos alternativos
 
-#### Nenhuma m˙sica favoritada
+#### Nenhuma m√∫sica favoritada
 
-1. A API n„o encontra m˙sicas favoritas para o usu·rio.
-2. O sistema apresenta uma mensagem informando que a coleÁ„o est· vazia.
-3. O sistema apresenta uma opÁ„o para acessar o cat·logo.
+1. A API n√£o encontra m√∫sicas favoritas para o usu√°rio.
+2. O sistema apresenta uma mensagem informando que a cole√ß√£o est√° vazia.
+3. O sistema apresenta uma op√ß√£o para acessar o cat√°logo.
 
-#### Usu·rio n„o autenticado
+#### Usu√°rio n√£o autenticado
 
-1. Um visitante tenta acessar a p·gina de favoritas.
+1. Um visitante tenta acessar a p√°gina de favoritas.
 2. O sistema impede o acesso.
-3. O visitante È direcionado para a p·gina de login.
+3. O visitante √© direcionado para a p√°gina de login.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum dado È alterado.
-* Somente as m˙sicas favoritas do usu·rio atual s„o apresentadas.
+* Nenhum dado √© alterado.
+* Somente as m√∫sicas favoritas do usu√°rio atual s√£o apresentadas.
 
 ---
 
-## 17. UC17 ó Favoritar banda
+## 17. UC17 ‚Äî Favoritar banda
 
 ### Objetivo
 
-Permitir que o usu·rio adicione uma banda ‡ sua coleÁ„o de bandas favoritas.
+Permitir que o usu√°rio adicione uma banda √† sua cole√ß√£o de bandas favoritas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * A banda deve existir.
-* A banda ainda n„o deve estar entre as favoritas do usu·rio.
+* A banda ainda n√£o deve estar entre as favoritas do usu√°rio.
 
 ### Entradas
 
 * identificador da banda;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa uma p·gina que apresenta uma banda.
-2. O usu·rio seleciona a opÁ„o de favoritar.
-3. O frontend envia os identificadores do usu·rio e da banda para a Web API.
-4. A API verifica se o usu·rio existe.
+1. O usu√°rio acessa uma p√°gina que apresenta uma banda.
+2. O usu√°rio seleciona a op√ß√£o de favoritar.
+3. O frontend envia os identificadores do usu√°rio e da banda para a Web API.
+4. A API verifica se o usu√°rio existe.
 5. A API verifica se a banda existe.
-6. A API verifica se a banda j· est· favoritada.
+6. A API verifica se a banda j√° est√° favoritada.
 7. O sistema registra a banda como favorita.
-8. O sistema apresenta uma mensagem de confirmaÁ„o.
-9. O bot„o passa a indicar que a banda est· favoritada.
+8. O sistema apresenta uma mensagem de confirma√ß√£o.
+9. O bot√£o passa a indicar que a banda est√° favoritada.
 
 ### Fluxos alternativos
 
-#### Banda n„o encontrada
+#### Banda n√£o encontrada
 
-1. A API n„o localiza a banda.
-2. Nenhum registro È criado.
-3. O sistema informa que a banda n„o foi encontrada.
+1. A API n√£o localiza a banda.
+2. Nenhum registro √© criado.
+3. O sistema informa que a banda n√£o foi encontrada.
 
-#### Banda j· favoritada
+#### Banda j√° favoritada
 
-1. A API identifica que a banda j· est· favoritada.
-2. Um novo registro n„o È criado.
-3. O sistema informa que a banda j· est· entre as favoritas.
+1. A API identifica que a banda j√° est√° favoritada.
+2. Um novo registro n√£o √© criado.
+3. O sistema informa que a banda j√° est√° entre as favoritas.
 
-#### Usu·rio n„o autenticado
+#### Usu√°rio n√£o autenticado
 
 1. Um visitante tenta favoritar uma banda.
-2. O sistema n„o realiza a operaÁ„o.
-3. O visitante È direcionado para o login.
+2. O sistema n√£o realiza a opera√ß√£o.
+3. O visitante √© direcionado para o login.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* A banda passa a aparecer na seÁ„o de bandas favoritas do usu·rio.
+* A banda passa a aparecer na se√ß√£o de bandas favoritas do usu√°rio.
 
 ---
 
-## 18. UC18 ó Desfavoritar banda
+## 18. UC18 ‚Äî Desfavoritar banda
 
 ### Objetivo
 
-Permitir que o usu·rio remova uma banda de sua coleÁ„o de favoritas.
+Permitir que o usu√°rio remova uma banda de sua cole√ß√£o de favoritas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
-* A banda deve estar entre as favoritas do usu·rio.
+* O usu√°rio deve estar autenticado.
+* A banda deve estar entre as favoritas do usu√°rio.
 
 ### Entradas
 
 * identificador da banda;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio localiza uma banda que est· marcada como favorita.
-2. O usu·rio seleciona a opÁ„o de desfavoritar.
-3. O frontend envia a solicitaÁ„o para a Web API.
+1. O usu√°rio localiza uma banda que est√° marcada como favorita.
+2. O usu√°rio seleciona a op√ß√£o de desfavoritar.
+3. O frontend envia a solicita√ß√£o para a Web API.
 4. A API localiza o registro correspondente.
 5. O sistema remove o registro.
-6. O sistema apresenta uma mensagem de confirmaÁ„o.
-7. O bot„o da banda volta a apresentar a opÁ„o de favoritar.
+6. O sistema apresenta uma mensagem de confirma√ß√£o.
+7. O bot√£o da banda volta a apresentar a op√ß√£o de favoritar.
 
 ### Fluxos alternativos
 
-#### Favorito n„o encontrado
+#### Favorito n√£o encontrado
 
-1. A API n„o encontra a banda entre as favoritas do usu·rio.
-2. Nenhuma alteraÁ„o È realizada.
-3. O sistema informa que a banda n„o estava favoritada.
+1. A API n√£o encontra a banda entre as favoritas do usu√°rio.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O sistema informa que a banda n√£o estava favoritada.
 
-#### Banda n„o encontrada
+#### Banda n√£o encontrada
 
-1. A banda informada n„o existe.
-2. Nenhuma alteraÁ„o È realizada.
-3. O sistema informa que a banda n„o foi encontrada.
+1. A banda informada n√£o existe.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O sistema informa que a banda n√£o foi encontrada.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* A banda deixa de aparecer entre as favoritas do usu·rio.
-* A banda continua disponÌvel no cat·logo.
+* A banda deixa de aparecer entre as favoritas do usu√°rio.
+* A banda continua dispon√≠vel no cat√°logo.
 
 ---
 
-## 19. UC19 ó Visualizar bandas favoritas
+## 19. UC19 ‚Äî Visualizar bandas favoritas
 
 ### Objetivo
 
-Permitir que o usu·rio consulte todas as bandas que marcou como favoritas.
+Permitir que o usu√°rio consulte todas as bandas que marcou como favoritas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 
 ### Entradas
 
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a p·gina ìBandas favoritasî.
-2. O frontend solicita ‡ API as bandas favoritas do usu·rio.
+1. O usu√°rio acessa a p√°gina ‚ÄúBandas favoritas‚Äù.
+2. O frontend solicita √† API as bandas favoritas do usu√°rio.
 3. A API consulta os registros no banco de dados.
 4. A API retorna as bandas encontradas.
 5. O sistema apresenta:
 
    * nome da banda;
    * imagem;
-   * descriÁ„o resumida;
-   * opÁ„o para visualizar detalhes;
-   * opÁ„o para remover dos favoritos.
+   * descri√ß√£o resumida;
+   * op√ß√£o para visualizar detalhes;
+   * op√ß√£o para remover dos favoritos.
 
 ### Fluxos alternativos
 
 #### Nenhuma banda favoritada
 
-1. A API n„o encontra bandas favoritas.
-2. O sistema informa que a coleÁ„o est· vazia.
-3. O sistema apresenta uma opÁ„o para acessar o cat·logo de bandas.
+1. A API n√£o encontra bandas favoritas.
+2. O sistema informa que a cole√ß√£o est√° vazia.
+3. O sistema apresenta uma op√ß√£o para acessar o cat√°logo de bandas.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum dado È alterado.
-* Somente as bandas favoritas do usu·rio atual s„o apresentadas.
+* Nenhum dado √© alterado.
+* Somente as bandas favoritas do usu√°rio atual s√£o apresentadas.
 
 ---
 
-## 20. UC20 ó Criar lista de reproduÁ„o
+## 20. UC20 ‚Äî Criar lista de reprodu√ß√£o
 
 ### Objetivo
 
-Permitir que o usu·rio crie uma lista para organizar m˙sicas.
+Permitir que o usu√°rio crie uma lista para organizar m√∫sicas.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 
 ### Entradas
 
 * nome da lista;
-* descriÁ„o opcional;
-* identificador do usu·rio obtido por meio da sess„o.
+* descri√ß√£o opcional;
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a seÁ„o de listas de reproduÁ„o.
-2. O usu·rio seleciona a opÁ„o de criar uma nova lista.
-3. O sistema apresenta o formul·rio.
-4. O usu·rio informa o nome e, opcionalmente, uma descriÁ„o.
+1. O usu√°rio acessa a se√ß√£o de listas de reprodu√ß√£o.
+2. O usu√°rio seleciona a op√ß√£o de criar uma nova lista.
+3. O sistema apresenta o formul√°rio.
+4. O usu√°rio informa o nome e, opcionalmente, uma descri√ß√£o.
 5. O frontend envia os dados para a Web API.
-6. A API valida as informaÁıes.
-7. O sistema cria a lista vinculada ao usu·rio.
-8. O sistema apresenta uma mensagem de confirmaÁ„o.
-9. O usu·rio È direcionado para os detalhes da nova lista.
+6. A API valida as informa√ß√µes.
+7. O sistema cria a lista vinculada ao usu√°rio.
+8. O sistema apresenta uma mensagem de confirma√ß√£o.
+9. O usu√°rio √© direcionado para os detalhes da nova lista.
 
 ### Fluxos alternativos
 
-#### Nome n„o informado
+#### Nome n√£o informado
 
-1. O usu·rio tenta criar a lista sem informar um nome.
-2. O sistema n„o realiza o cadastro.
-3. O sistema informa que o nome È obrigatÛrio.
+1. O usu√°rio tenta criar a lista sem informar um nome.
+2. O sistema n√£o realiza o cadastro.
+3. O sistema informa que o nome √© obrigat√≥rio.
 
-#### Nome inv·lido
+#### Nome inv√°lido
 
-1. O nome n„o atende aos limites definidos pelo sistema.
-2. A lista n„o È criada.
-3. O sistema apresenta uma mensagem de validaÁ„o.
+1. O nome n√£o atende aos limites definidos pelo sistema.
+2. A lista n√£o √© criada.
+3. O sistema apresenta uma mensagem de valida√ß√£o.
 
-#### Usu·rio n„o autenticado
+#### Usu√°rio n√£o autenticado
 
 1. Um visitante tenta criar uma lista.
-2. O sistema n„o realiza a operaÁ„o.
-3. O visitante È direcionado para o login.
+2. O sistema n√£o realiza a opera√ß√£o.
+3. O visitante √© direcionado para o login.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Uma nova lista de reproduÁ„o È criada.
-* A lista pertence exclusivamente ao usu·rio que a criou.
-* Inicialmente, a lista n„o possui m˙sicas.
+* Uma nova lista de reprodu√ß√£o √© criada.
+* A lista pertence exclusivamente ao usu√°rio que a criou.
+* Inicialmente, a lista n√£o possui m√∫sicas.
 
 ---
 
-## 21. UC21 ó Visualizar listas de reproduÁ„o
+## 21. UC21 ‚Äî Visualizar listas de reprodu√ß√£o
 
 ### Objetivo
 
-Permitir que o usu·rio consulte as listas de reproduÁ„o que criou.
+Permitir que o usu√°rio consulte as listas de reprodu√ß√£o que criou.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 
 ### Entradas
 
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa a p·gina ìMinhas listasî.
-2. O frontend solicita ‡ Web API as listas do usu·rio.
-3. A API consulta somente as listas relacionadas ao usu·rio atual.
+1. O usu√°rio acessa a p√°gina ‚ÄúMinhas listas‚Äù.
+2. O frontend solicita √† Web API as listas do usu√°rio.
+3. A API consulta somente as listas relacionadas ao usu√°rio atual.
 4. A API retorna os resultados.
 5. O sistema apresenta:
 
    * nome da lista;
-   * descriÁ„o;
-   * quantidade de m˙sicas;
-   * data de criaÁ„o;
-   * opÁ„o para visualizar detalhes;
-   * opÁ„o para excluir a lista.
+   * descri√ß√£o;
+   * quantidade de m√∫sicas;
+   * data de cria√ß√£o;
+   * op√ß√£o para visualizar detalhes;
+   * op√ß√£o para excluir a lista.
 
 ### Fluxos alternativos
 
 #### Nenhuma lista criada
 
-1. A API n„o encontra listas para o usu·rio.
-2. O sistema informa que o usu·rio ainda n„o criou listas.
-3. O sistema apresenta uma opÁ„o para criar a primeira lista.
+1. A API n√£o encontra listas para o usu√°rio.
+2. O sistema informa que o usu√°rio ainda n√£o criou listas.
+3. O sistema apresenta uma op√ß√£o para criar a primeira lista.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum dado È alterado.
-* O usu·rio visualiza somente suas prÛprias listas.
+* Nenhum dado √© alterado.
+* O usu√°rio visualiza somente suas pr√≥prias listas.
 
 ---
 
-## 22. UC22 ó Visualizar detalhes de uma lista
+## 22. UC22 ‚Äî Visualizar detalhes de uma lista
 
 ### Objetivo
 
-Apresentar as informaÁıes e as m˙sicas de uma lista de reproduÁ„o especÌfica.
+Apresentar as informa√ß√µes e as m√∫sicas de uma lista de reprodu√ß√£o espec√≠fica.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * A lista deve existir.
-* A lista deve pertencer ao usu·rio atual.
+* A lista deve pertencer ao usu√°rio atual.
 
 ### Entradas
 
 * identificador da lista;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio seleciona uma de suas listas.
-2. O frontend solicita os detalhes ‡ Web API.
+1. O usu√°rio seleciona uma de suas listas.
+2. O frontend solicita os detalhes √† Web API.
 3. A API localiza a lista.
-4. A API confirma que a lista pertence ao usu·rio.
-5. A API consulta as m˙sicas relacionadas.
+4. A API confirma que a lista pertence ao usu√°rio.
+5. A API consulta as m√∫sicas relacionadas.
 6. O sistema apresenta:
 
    * nome;
-   * descriÁ„o;
-   * data de criaÁ„o;
-   * m˙sicas adicionadas;
-   * bot„o visual de reproduÁ„o;
-   * opÁ„o para remover m˙sicas;
-   * opÁ„o para adicionar novas m˙sicas.
+   * descri√ß√£o;
+   * data de cria√ß√£o;
+   * m√∫sicas adicionadas;
+   * bot√£o visual de reprodu√ß√£o;
+   * op√ß√£o para remover m√∫sicas;
+   * op√ß√£o para adicionar novas m√∫sicas.
 
 ### Fluxos alternativos
 
-#### Lista n„o encontrada
+#### Lista n√£o encontrada
 
-1. A API n„o localiza a lista.
-2. O sistema informa que a lista n„o foi encontrada.
+1. A API n√£o localiza a lista.
+2. O sistema informa que a lista n√£o foi encontrada.
 
-#### Lista pertence a outro usu·rio
+#### Lista pertence a outro usu√°rio
 
-1. A API identifica que a lista n„o pertence ao usu·rio atual.
-2. O acesso aos detalhes È negado.
-3. O sistema apresenta uma mensagem de acesso n„o permitido.
+1. A API identifica que a lista n√£o pertence ao usu√°rio atual.
+2. O acesso aos detalhes √© negado.
+3. O sistema apresenta uma mensagem de acesso n√£o permitido.
 
 #### Lista vazia
 
-1. A lista existe, mas n„o possui m˙sicas.
-2. O sistema informa que a lista est· vazia.
-3. O sistema apresenta uma opÁ„o para adicionar m˙sicas.
+1. A lista existe, mas n√£o possui m√∫sicas.
+2. O sistema informa que a lista est√° vazia.
+3. O sistema apresenta uma op√ß√£o para adicionar m√∫sicas.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* Nenhum dado È alterado.
+* Nenhum dado √© alterado.
 
 ---
 
-## 23. UC23 ó Adicionar m˙sica ‡ lista
+## 23. UC23 ‚Äî Adicionar m√∫sica √† lista
 
 ### Objetivo
 
-Permitir que o usu·rio inclua uma m˙sica em uma de suas listas de reproduÁ„o.
+Permitir que o usu√°rio inclua uma m√∫sica em uma de suas listas de reprodu√ß√£o.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * A lista deve existir.
-* A lista deve pertencer ao usu·rio atual.
-* A m˙sica deve existir no cat·logo.
-* A m˙sica ainda n„o deve estar presente na lista.
+* A lista deve pertencer ao usu√°rio atual.
+* A m√∫sica deve existir no cat√°logo.
+* A m√∫sica ainda n√£o deve estar presente na lista.
 
 ### Entradas
 
 * identificador da lista;
-* identificador da m˙sica;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador da m√∫sica;
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio seleciona uma m˙sica.
-2. O usu·rio escolhe a opÁ„o de adicionar ‡ lista.
-3. O sistema apresenta as listas pertencentes ao usu·rio.
-4. O usu·rio seleciona uma lista.
+1. O usu√°rio seleciona uma m√∫sica.
+2. O usu√°rio escolhe a op√ß√£o de adicionar √† lista.
+3. O sistema apresenta as listas pertencentes ao usu√°rio.
+4. O usu√°rio seleciona uma lista.
 5. O frontend envia os identificadores para a Web API.
-6. A API verifica se a lista pertence ao usu·rio.
-7. A API verifica se a m˙sica existe.
-8. A API verifica se a m˙sica j· est· na lista.
-9. O sistema adiciona a m˙sica.
-10. O sistema apresenta uma mensagem de confirmaÁ„o.
+6. A API verifica se a lista pertence ao usu√°rio.
+7. A API verifica se a m√∫sica existe.
+8. A API verifica se a m√∫sica j√° est√° na lista.
+9. O sistema adiciona a m√∫sica.
+10. O sistema apresenta uma mensagem de confirma√ß√£o.
 
 ### Fluxos alternativos
 
-#### M˙sica j· adicionada
+#### M√∫sica j√° adicionada
 
-1. A API identifica que a m˙sica j· pertence ‡ lista.
-2. Um novo registro n„o È criado.
-3. O sistema informa que a m˙sica j· est· na lista.
+1. A API identifica que a m√∫sica j√° pertence √† lista.
+2. Um novo registro n√£o √© criado.
+3. O sistema informa que a m√∫sica j√° est√° na lista.
 
-#### Lista n„o pertence ao usu·rio
+#### Lista n√£o pertence ao usu√°rio
 
-1. A lista informada pertence a outro usu·rio.
-2. A m˙sica n„o È adicionada.
-3. O sistema apresenta uma mensagem de acesso n„o permitido.
+1. A lista informada pertence a outro usu√°rio.
+2. A m√∫sica n√£o √© adicionada.
+3. O sistema apresenta uma mensagem de acesso n√£o permitido.
 
-#### M˙sica n„o encontrada
+#### M√∫sica n√£o encontrada
 
-1. A API n„o encontra a m˙sica.
-2. A operaÁ„o n„o È realizada.
-3. O sistema informa que a m˙sica n„o foi encontrada.
+1. A API n√£o encontra a m√∫sica.
+2. A opera√ß√£o n√£o √© realizada.
+3. O sistema informa que a m√∫sica n√£o foi encontrada.
 
-#### Usu·rio sem listas
+#### Usu√°rio sem listas
 
-1. O usu·rio tenta adicionar uma m˙sica, mas ainda n„o possui listas.
-2. O sistema informa que È necess·rio criar uma lista.
-3. O sistema apresenta uma opÁ„o para criar uma nova lista.
+1. O usu√°rio tenta adicionar uma m√∫sica, mas ainda n√£o possui listas.
+2. O sistema informa que √© necess√°rio criar uma lista.
+3. O sistema apresenta uma op√ß√£o para criar uma nova lista.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* A m˙sica passa a fazer parte da lista selecionada.
-* A quantidade de m˙sicas da lista È atualizada.
+* A m√∫sica passa a fazer parte da lista selecionada.
+* A quantidade de m√∫sicas da lista √© atualizada.
 
 ---
 
-## 24. UC24 ó Remover m˙sica da lista
+## 24. UC24 ‚Äî Remover m√∫sica da lista
 
 ### Objetivo
 
-Permitir que o usu·rio remova uma m˙sica de uma lista de reproduÁ„o.
+Permitir que o usu√°rio remova uma m√∫sica de uma lista de reprodu√ß√£o.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * A lista deve existir.
-* A lista deve pertencer ao usu·rio.
-* A m˙sica deve estar presente na lista.
+* A lista deve pertencer ao usu√°rio.
+* A m√∫sica deve estar presente na lista.
 
 ### Entradas
 
 * identificador da lista;
-* identificador da m˙sica;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador da m√∫sica;
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa os detalhes de uma lista.
-2. O usu·rio localiza a m˙sica que deseja remover.
-3. O usu·rio seleciona a opÁ„o de remover.
-4. O frontend envia a solicitaÁ„o para a Web API.
-5. A API confirma que a lista pertence ao usu·rio.
-6. A API localiza a m˙sica dentro da lista.
-7. O sistema remove a associaÁ„o.
-8. O sistema apresenta uma mensagem de confirmaÁ„o.
-9. A listagem de m˙sicas È atualizada.
+1. O usu√°rio acessa os detalhes de uma lista.
+2. O usu√°rio localiza a m√∫sica que deseja remover.
+3. O usu√°rio seleciona a op√ß√£o de remover.
+4. O frontend envia a solicita√ß√£o para a Web API.
+5. A API confirma que a lista pertence ao usu√°rio.
+6. A API localiza a m√∫sica dentro da lista.
+7. O sistema remove a associa√ß√£o.
+8. O sistema apresenta uma mensagem de confirma√ß√£o.
+9. A listagem de m√∫sicas √© atualizada.
 
 ### Fluxos alternativos
 
-#### M˙sica n„o pertence ‡ lista
+#### M√∫sica n√£o pertence √† lista
 
-1. A API n„o encontra a m˙sica dentro da lista.
-2. Nenhuma alteraÁ„o È realizada.
-3. O sistema informa que a m˙sica n„o pertence ‡ lista.
+1. A API n√£o encontra a m√∫sica dentro da lista.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O sistema informa que a m√∫sica n√£o pertence √† lista.
 
-#### Lista pertence a outro usu·rio
+#### Lista pertence a outro usu√°rio
 
-1. A API identifica que a lista pertence a outro usu·rio.
-2. A operaÁ„o È negada.
-3. O sistema apresenta uma mensagem de acesso n„o permitido.
+1. A API identifica que a lista pertence a outro usu√°rio.
+2. A opera√ß√£o √© negada.
+3. O sistema apresenta uma mensagem de acesso n√£o permitido.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
-* A m˙sica deixa de fazer parte da lista.
-* A m˙sica permanece disponÌvel no cat·logo.
-* Outros favoritos e listas n„o s„o afetados.
+* A m√∫sica deixa de fazer parte da lista.
+* A m√∫sica permanece dispon√≠vel no cat√°logo.
+* Outros favoritos e listas n√£o s√£o afetados.
 
 ---
 
-## 25. UC25 ó Excluir lista de reproduÁ„o
+## 25. UC25 ‚Äî Excluir lista de reprodu√ß√£o
 
 ### Objetivo
 
-Permitir que o usu·rio exclua uma lista de reproduÁ„o criada por ele.
+Permitir que o usu√°rio exclua uma lista de reprodu√ß√£o criada por ele.
 
 ### Ator principal
 
-Usu·rio autenticado.
+Usu√°rio autenticado.
 
-### PrÈ-condiÁıes
+### Pr√©-condi√ß√µes
 
-* O usu·rio deve estar autenticado.
+* O usu√°rio deve estar autenticado.
 * A lista deve existir.
-* A lista deve pertencer ao usu·rio atual.
+* A lista deve pertencer ao usu√°rio atual.
 
 ### Entradas
 
 * identificador da lista;
-* identificador do usu·rio obtido por meio da sess„o.
+* identificador do usu√°rio obtido por meio da sess√£o.
 
 ### Fluxo principal
 
-1. O usu·rio acessa suas listas.
-2. O usu·rio seleciona a opÁ„o de excluir uma lista.
-3. O sistema solicita a confirmaÁ„o da exclus„o.
-4. O usu·rio confirma.
-5. O frontend envia a solicitaÁ„o para a Web API.
-6. A API verifica se a lista pertence ao usu·rio.
-7. O sistema remove os itens associados ‡ lista.
+1. O usu√°rio acessa suas listas.
+2. O usu√°rio seleciona a op√ß√£o de excluir uma lista.
+3. O sistema solicita a confirma√ß√£o da exclus√£o.
+4. O usu√°rio confirma.
+5. O frontend envia a solicita√ß√£o para a Web API.
+6. A API verifica se a lista pertence ao usu√°rio.
+7. O sistema remove os itens associados √† lista.
 8. O sistema exclui a lista.
-9. O sistema apresenta uma mensagem de confirmaÁ„o.
-10. O usu·rio retorna para a p·gina de suas listas.
+9. O sistema apresenta uma mensagem de confirma√ß√£o.
+10. O usu√°rio retorna para a p√°gina de suas listas.
 
 ### Fluxos alternativos
 
-#### Usu·rio cancela a exclus„o
+#### Usu√°rio cancela a exclus√£o
 
-1. O usu·rio n„o confirma a exclus„o.
-2. Nenhuma alteraÁ„o È realizada.
-3. O usu·rio permanece na p·gina atual.
+1. O usu√°rio n√£o confirma a exclus√£o.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O usu√°rio permanece na p√°gina atual.
 
-#### Lista n„o encontrada
+#### Lista n√£o encontrada
 
-1. A API n„o localiza a lista.
-2. Nenhuma alteraÁ„o È realizada.
-3. O sistema informa que a lista n„o foi encontrada.
+1. A API n√£o localiza a lista.
+2. Nenhuma altera√ß√£o √© realizada.
+3. O sistema informa que a lista n√£o foi encontrada.
 
-#### Lista pertence a outro usu·rio
+#### Lista pertence a outro usu√°rio
 
-1. A API identifica que a lista pertence a outro usu·rio.
-2. A exclus„o È negada.
-3. O sistema apresenta uma mensagem de acesso n„o permitido.
+1. A API identifica que a lista pertence a outro usu√°rio.
+2. A exclus√£o √© negada.
+3. O sistema apresenta uma mensagem de acesso n√£o permitido.
 
-### PÛs-condiÁıes
+### P√≥s-condi√ß√µes
 
 * A lista e seus itens associados deixam de existir.
-* As m˙sicas continuam cadastradas no cat·logo.
-* Os favoritos do usu·rio n„o s„o alterados.
+* As m√∫sicas continuam cadastradas no cat√°logo.
+* Os favoritos do usu√°rio n√£o s√£o alterados.
 
-## 26. Regras de negÛcio consolidadas
+## 26. Regras de neg√≥cio consolidadas
 
-### 26.1 Usu·rios e autenticaÁ„o
+### 26.1 Usu√°rios e autentica√ß√£o
 
-1. Todo usu·rio dever· possuir nome, endereÁo de e-mail e senha.
-2. O endereÁo de e-mail ser· obrigatÛrio e n„o poder· ser utilizado por mais de um usu·rio.
-3. A comparaÁ„o de e-mails n„o dever· diferenciar letras mai˙sculas de min˙sculas.
-4. O usu·rio dever· estar autenticado para acessar assinatura, favoritos e listas de reproduÁ„o.
-5. O usu·rio autenticado ser· identificado por meio dos dados armazenados na sess„o.
-6. O sistema n„o dever· apresentar a senha do usu·rio nas respostas da Web API.
-7. O logout dever· encerrar a sess„o atual.
-8. O login ser· simplificado e n„o utilizar· ASP.NET Core Identity nem JWT.
+1. Todo usu√°rio dever√° possuir nome, endere√ßo de e-mail e senha.
+2. O endere√ßo de e-mail ser√° obrigat√≥rio e n√£o poder√° ser utilizado por mais de um usu√°rio.
+3. A compara√ß√£o de e-mails n√£o dever√° diferenciar letras mai√∫sculas de min√∫sculas.
+4. O usu√°rio dever√° estar autenticado para acessar assinatura, favoritos e listas de reprodu√ß√£o.
+5. O usu√°rio autenticado ser√° identificado por meio dos dados armazenados na sess√£o.
+6. O sistema n√£o dever√° apresentar a senha do usu√°rio nas respostas da Web API.
+7. O logout dever√° encerrar a sess√£o atual.
+8. O login ser√° simplificado e n√£o utilizar√° ASP.NET Core Identity nem JWT.
 
-### 26.2 Cat·logo musical
+### 26.2 Cat√°logo musical
 
-1. Uma banda poder· possuir v·rios ·lbuns.
-2. Um ·lbum dever· pertencer a apenas uma banda.
-3. Um ·lbum poder· possuir v·rias m˙sicas.
-4. Uma m˙sica dever· pertencer a apenas um ·lbum.
-5. O tÌtulo da m˙sica ser· obrigatÛrio.
-6. O nome da banda ser· obrigatÛrio.
-7. O tÌtulo do ·lbum ser· obrigatÛrio.
-8. O bot„o de reproduÁ„o ser· apenas visual.
-9. O arquivo de ·udio n„o ser· armazenado no banco de dados.
-10. O banco armazenar· somente o caminho ou o nome do arquivo relacionado ‡ m˙sica.
-11. Os arquivos de ·udio e imagens utilizados na execuÁ„o local dever„o estar incluÌdos no repositÛrio do projeto.
+1. Uma banda poder√° possuir v√°rios √°lbuns.
+2. Um √°lbum dever√° pertencer a apenas uma banda.
+3. Um √°lbum poder√° possuir v√°rias m√∫sicas.
+4. Uma m√∫sica dever√° pertencer a apenas um √°lbum.
+5. O t√≠tulo da m√∫sica ser√° obrigat√≥rio.
+6. O nome da banda ser√° obrigat√≥rio.
+7. O t√≠tulo do √°lbum ser√° obrigat√≥rio.
+8. O bot√£o de reprodu√ß√£o ser√° apenas visual.
+9. O arquivo de √°udio n√£o ser√° armazenado no banco de dados.
+10. O banco armazenar√° somente o caminho ou o nome do arquivo relacionado √† m√∫sica.
+11. Os arquivos de √°udio e imagens utilizados na execu√ß√£o local dever√£o estar inclu√≠dos no reposit√≥rio do projeto.
 
 ### 26.3 Pesquisa
 
-1. A pesquisa dever· localizar bandas pelo nome.
-2. A pesquisa dever· localizar m˙sicas pelo tÌtulo.
-3. A pesquisa n„o dever· diferenciar letras mai˙sculas de min˙sculas.
-4. O termo de pesquisa ser· obrigatÛrio.
-5. A consulta dever· ocorrer diretamente no banco de dados.
-6. A aplicaÁ„o n„o dever· carregar todo o cat·logo para realizar o filtro em memÛria.
-7. As consultas somente para leitura dever„o utilizar `AsNoTracking()` quando apropriado.
-8. A consulta dever· ser assÌncrona.
-9. Os campos utilizados frequentemente na busca dever„o possuir Ìndices quando apropriado.
-10. A quantidade de resultados devolvidos dever· ser limitada para evitar consultas desnecessariamente grandes.
+1. A pesquisa dever√° localizar bandas pelo nome.
+2. A pesquisa dever√° localizar m√∫sicas pelo t√≠tulo.
+3. A pesquisa n√£o dever√° diferenciar letras mai√∫sculas de min√∫sculas.
+4. O termo de pesquisa ser√° obrigat√≥rio.
+5. A consulta dever√° ocorrer diretamente no banco de dados.
+6. A aplica√ß√£o n√£o dever√° carregar todo o cat√°logo para realizar o filtro em mem√≥ria.
+7. As consultas somente para leitura dever√£o utilizar `AsNoTracking()` quando apropriado.
+8. A consulta dever√° ser ass√≠ncrona.
+9. Os campos utilizados frequentemente na busca dever√£o possuir √≠ndices quando apropriado.
+10. A quantidade de resultados devolvidos dever√° ser limitada para evitar consultas desnecessariamente grandes.
 
 ### 26.4 Planos
 
-1. Todo plano dever· possuir nome, descriÁ„o, valor e situaÁ„o.
-2. O valor do plano dever· ser maior que zero.
-3. Somente planos ativos poder„o ser contratados.
-4. O nome do plano ser· obrigatÛrio.
-5. O sistema dever· apresentar ao usu·rio o nome e o valor do plano antes da confirmaÁ„o da contrataÁ„o.
+1. Todo plano dever√° possuir nome, descri√ß√£o, valor e situa√ß√£o.
+2. O valor do plano dever√° ser maior que zero.
+3. Somente planos ativos poder√£o ser contratados.
+4. O nome do plano ser√° obrigat√≥rio.
+5. O sistema dever√° apresentar ao usu√°rio o nome e o valor do plano antes da confirma√ß√£o da contrata√ß√£o.
 
 ### 26.5 Assinaturas
 
-1. Uma assinatura dever· estar relacionada a um usu·rio e a um plano.
-2. A assinatura somente poder· ser ativada apÛs a aprovaÁ„o do pagamento.
-3. Um pagamento negado n„o poder· ativar a assinatura.
-4. Um usu·rio poder· possuir somente uma assinatura ativa por vez.
-5. Quando uma nova assinatura for aprovada, ela passar· a representar o plano atual do usu·rio.
-6. A assinatura dever· possuir uma situaÁ„o identific·vel, como ativa, inativa ou encerrada.
-7. A assinatura dever· registrar a data de inÌcio quando for ativada.
-8. Um usu·rio sem assinatura ativa poder· consultar os planos disponÌveis.
+1. Uma assinatura dever√° estar relacionada a um usu√°rio e a um plano.
+2. A assinatura somente poder√° ser ativada ap√≥s a aprova√ß√£o do pagamento.
+3. Um pagamento negado n√£o poder√° ativar a assinatura.
+4. Um usu√°rio poder√° possuir somente uma assinatura ativa por vez.
+5. Quando uma nova assinatura for aprovada, ela passar√° a representar o plano atual do usu√°rio.
+6. A assinatura dever√° possuir uma situa√ß√£o identific√°vel, como ativa, inativa ou encerrada.
+7. A assinatura dever√° registrar a data de in√≠cio quando for ativada.
+8. Um usu√°rio sem assinatura ativa poder√° consultar os planos dispon√≠veis.
 
-### 26.6 AutorizaÁ„o de pagamento
+### 26.6 Autoriza√ß√£o de pagamento
 
-1. O gateway de pagamento ser· simulado internamente pela aplicaÁ„o.
-2. A solicitaÁ„o de autorizaÁ„o dever· enviar:
+1. O gateway de pagamento ser√° simulado internamente pela aplica√ß√£o.
+2. A solicita√ß√£o de autoriza√ß√£o dever√° enviar:
 
-   * nome do usu·rio;
+   * nome do usu√°rio;
    * nome do plano;
    * valor do plano.
-3. O gateway dever· devolver um resultado de aprovaÁ„o ou negaÁ„o.
-4. O resultado dever· possuir uma mensagem explicativa.
-5. Uma aprovaÁ„o poder· possuir um cÛdigo de autorizaÁ„o simulado.
-6. Toda tentativa de pagamento dever· ser registrada como transaÁ„o aprovada ou negada.
-7. Uma transaÁ„o negada dever· permanecer registrada.
-8. A regra de aprovaÁ„o ou negaÁ„o dever· ser previsÌvel para facilitar a demonstraÁ„o do projeto.
-9. O gateway n„o dever· ser acionado quando o usu·rio ou o plano n„o forem encontrados.
-10. O gateway n„o dever· ser acionado quando o valor do plano for inv·lido.
-11. N„o ser„o implementadas notificaÁıes relacionadas ‡s transaÁıes.
+3. O gateway dever√° devolver um resultado de aprova√ß√£o ou nega√ß√£o.
+4. O resultado dever√° possuir uma mensagem explicativa.
+5. Uma aprova√ß√£o poder√° possuir um c√≥digo de autoriza√ß√£o simulado.
+6. Toda tentativa de pagamento dever√° ser registrada como transa√ß√£o aprovada ou negada.
+7. Uma transa√ß√£o negada dever√° permanecer registrada.
+8. A regra de aprova√ß√£o ou nega√ß√£o dever√° ser previs√≠vel para facilitar a demonstra√ß√£o do projeto.
+9. O gateway n√£o dever√° ser acionado quando o usu√°rio ou o plano n√£o forem encontrados.
+10. O gateway n√£o dever√° ser acionado quando o valor do plano for inv√°lido.
+11. N√£o ser√£o implementadas notifica√ß√µes relacionadas √†s transa√ß√µes.
 
-### 26.7 M˙sicas favoritas
+### 26.7 M√∫sicas favoritas
 
-1. Somente usu·rios autenticados poder„o favoritar m˙sicas.
-2. Uma m˙sica dever· existir antes de ser favoritada.
-3. Uma mesma m˙sica n„o poder· ser favoritada duas vezes pelo mesmo usu·rio.
-4. Usu·rios diferentes poder„o favoritar a mesma m˙sica.
-5. A remoÁ„o de um favorito n„o dever· excluir a m˙sica do cat·logo.
-6. A p·gina de m˙sicas favoritas dever· apresentar somente os registros do usu·rio atual.
-7. O relacionamento entre usu·rio e m˙sica favorita dever· possuir uma restriÁ„o que impeÁa duplicidades.
+1. Somente usu√°rios autenticados poder√£o favoritar m√∫sicas.
+2. Uma m√∫sica dever√° existir antes de ser favoritada.
+3. Uma mesma m√∫sica n√£o poder√° ser favoritada duas vezes pelo mesmo usu√°rio.
+4. Usu√°rios diferentes poder√£o favoritar a mesma m√∫sica.
+5. A remo√ß√£o de um favorito n√£o dever√° excluir a m√∫sica do cat√°logo.
+6. A p√°gina de m√∫sicas favoritas dever√° apresentar somente os registros do usu√°rio atual.
+7. O relacionamento entre usu√°rio e m√∫sica favorita dever√° possuir uma restri√ß√£o que impe√ßa duplicidades.
 
 ### 26.8 Bandas favoritas
 
-1. Somente usu·rios autenticados poder„o favoritar bandas.
-2. Uma banda dever· existir antes de ser favoritada.
-3. Uma mesma banda n„o poder· ser favoritada duas vezes pelo mesmo usu·rio.
-4. Usu·rios diferentes poder„o favoritar a mesma banda.
-5. A remoÁ„o de um favorito n„o dever· excluir a banda do cat·logo.
-6. A p·gina de bandas favoritas dever· apresentar somente os registros do usu·rio atual.
-7. O relacionamento entre usu·rio e banda favorita dever· possuir uma restriÁ„o que impeÁa duplicidades.
+1. Somente usu√°rios autenticados poder√£o favoritar bandas.
+2. Uma banda dever√° existir antes de ser favoritada.
+3. Uma mesma banda n√£o poder√° ser favoritada duas vezes pelo mesmo usu√°rio.
+4. Usu√°rios diferentes poder√£o favoritar a mesma banda.
+5. A remo√ß√£o de um favorito n√£o dever√° excluir a banda do cat√°logo.
+6. A p√°gina de bandas favoritas dever√° apresentar somente os registros do usu√°rio atual.
+7. O relacionamento entre usu√°rio e banda favorita dever√° possuir uma restri√ß√£o que impe√ßa duplicidades.
 
-### 26.9 Listas de reproduÁ„o
+### 26.9 Listas de reprodu√ß√£o
 
-1. Somente usu·rios autenticados poder„o criar e gerenciar listas de reproduÁ„o.
-2. Toda lista dever· possuir um nome.
-3. A descriÁ„o da lista ser· opcional.
-4. Toda lista dever· pertencer a apenas um usu·rio.
-5. Um usu·rio poder· possuir v·rias listas.
-6. O usu·rio somente poder· visualizar, alterar ou excluir suas prÛprias listas.
-7. Uma lista poder· possuir v·rias m˙sicas.
-8. Uma m˙sica poder· pertencer a v·rias listas.
-9. Uma mesma m˙sica n„o poder· aparecer duas vezes na mesma lista.
-10. A associaÁ„o entre lista e m˙sica dever· possuir uma restriÁ„o que impeÁa duplicidades.
-11. A exclus„o de uma lista dever· remover seus itens associados.
-12. A exclus„o de uma lista n„o dever· excluir as m˙sicas do cat·logo.
-13. A remoÁ„o de uma m˙sica da lista n„o dever· alterar seus favoritos.
-14. Uma lista poder· existir sem possuir m˙sicas.
+1. Somente usu√°rios autenticados poder√£o criar e gerenciar listas de reprodu√ß√£o.
+2. Toda lista dever√° possuir um nome.
+3. A descri√ß√£o da lista ser√° opcional.
+4. Toda lista dever√° pertencer a apenas um usu√°rio.
+5. Um usu√°rio poder√° possuir v√°rias listas.
+6. O usu√°rio somente poder√° visualizar, alterar ou excluir suas pr√≥prias listas.
+7. Uma lista poder√° possuir v√°rias m√∫sicas.
+8. Uma m√∫sica poder√° pertencer a v√°rias listas.
+9. Uma mesma m√∫sica n√£o poder√° aparecer duas vezes na mesma lista.
+10. A associa√ß√£o entre lista e m√∫sica dever√° possuir uma restri√ß√£o que impe√ßa duplicidades.
+11. A exclus√£o de uma lista dever√° remover seus itens associados.
+12. A exclus√£o de uma lista n√£o dever√° excluir as m√∫sicas do cat√°logo.
+13. A remo√ß√£o de uma m√∫sica da lista n√£o dever√° alterar seus favoritos.
+14. Uma lista poder√° existir sem possuir m√∫sicas.
 
 ### 26.10 Integridade dos dados
 
-1. Os relacionamentos entre entidades dever„o utilizar chaves estrangeiras.
-2. O banco dever· impedir registros duplicados de favoritos.
-3. O banco dever· impedir que uma m˙sica seja adicionada duas vezes ‡ mesma lista.
-4. A exclus„o de registros associativos n„o dever· excluir usu·rios, bandas ou m˙sicas.
-5. As entidades principais dever„o possuir identificadores prÛprios.
-6. Datas de criaÁ„o dever„o ser registradas quando forem necess·rias para o funcionamento ou a apresentaÁ„o da funcionalidade.
-7. As validaÁıes de domÌnio n„o dever„o ficar exclusivamente nos controladores.
-8. Os controladores dever„o encaminhar as solicitaÁıes para a camada de aplicaÁ„o.
-9. O acesso ao banco dever· ocorrer por meio dos repositÛrios e do Entity Framework Core.
+1. Os relacionamentos entre entidades dever√£o utilizar chaves estrangeiras.
+2. O banco dever√° impedir registros duplicados de favoritos.
+3. O banco dever√° impedir que uma m√∫sica seja adicionada duas vezes √† mesma lista.
+4. A exclus√£o de registros associativos n√£o dever√° excluir usu√°rios, bandas ou m√∫sicas.
+5. As entidades principais dever√£o possuir identificadores pr√≥prios.
+6. Datas de cria√ß√£o dever√£o ser registradas quando forem necess√°rias para o funcionamento ou a apresenta√ß√£o da funcionalidade.
+7. As valida√ß√µes de dom√≠nio n√£o dever√£o ficar exclusivamente nos controladores.
+8. Os controladores dever√£o encaminhar as solicita√ß√µes para a camada de aplica√ß√£o.
+9. O acesso ao banco dever√° ocorrer por meio dos reposit√≥rios e do Entity Framework Core.
 
 ---
 
-## 27. Decisıes tÈcnicas relacionadas aos casos de uso
+## 27. Decis√µes t√©cnicas relacionadas aos casos de uso
 
-1. A soluÁ„o utilizar· ASP.NET Core Web API no backend.
-2. O frontend ser· desenvolvido com ASP.NET Core MVC.
-3. O frontend MVC consumir· a Web API por meio de requisiÁıes HTTP.
-4. O banco local ser· o SQL Server Express LocalDB.
-5. O acesso a dados ser· implementado com Entity Framework Core.
-6. A criaÁ„o e evoluÁ„o do banco ser„o controladas por migraÁıes.
-7. O padr„o Repository ser· utilizado para as operaÁıes de acesso a dados.
-8. As dependÍncias ser„o configuradas com o mecanismo de injeÁ„o de dependÍncia do ASP.NET Core.
-9. Os dados iniciais do cat·logo ser„o inseridos automaticamente pela aplicaÁ„o.
-10. Os arquivos de ·udio ser„o mantidos fora do banco de dados.
-11. A documentaÁ„o detalhada permanecer· na pasta `documentacao`.
-12. O `README.md` ser· direcionado principalmente ‡ execuÁ„o do sistema, ao roteiro de testes e ‡s respostas categÛricas da rubrica.
+1. A solu√ß√£o utilizar√° ASP.NET Core Web API no backend.
+2. O frontend ser√° desenvolvido com ASP.NET Core MVC.
+3. O frontend MVC consumir√° a Web API por meio de requisi√ß√µes HTTP.
+4. O banco local ser√° o SQL Server Express LocalDB.
+5. O acesso a dados ser√° implementado com Entity Framework Core.
+6. A cria√ß√£o e evolu√ß√£o do banco ser√£o controladas por migra√ß√µes.
+7. O padr√£o Repository ser√° utilizado para as opera√ß√µes de acesso a dados.
+8. As depend√™ncias ser√£o configuradas com o mecanismo de inje√ß√£o de depend√™ncia do ASP.NET Core.
+9. Os dados iniciais do cat√°logo ser√£o inseridos automaticamente pela aplica√ß√£o.
+10. Os arquivos de √°udio ser√£o mantidos fora do banco de dados.
+11. A documenta√ß√£o detalhada permanecer√° na pasta `documentacao`.
+12. O `README.md` ser√° direcionado principalmente √† execu√ß√£o do sistema, ao roteiro de testes e √†s respostas categ√≥ricas da rubrica.
