@@ -25,6 +25,10 @@ public static class ConfiguracaoDaAplicacao
             IServicoDeContratacaoDePlano,
             ServicoDeContratacaoDePlano>();
 
+            servicos.AddScoped<
+            IServicoDeConsultaDoUsuario,
+            ServicoDeConsultaDoUsuario>();
+
         return servicos;
     }
 }
