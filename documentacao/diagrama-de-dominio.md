@@ -31,7 +31,7 @@ classDiagram
         +int UsuarioId
         +int PlanoId
         +SituacaoAssinatura Situacao
-        +DateTime? DataInicio
+        +DateTime DataInicio
         +DateTime? DataEncerramento
     }
 
