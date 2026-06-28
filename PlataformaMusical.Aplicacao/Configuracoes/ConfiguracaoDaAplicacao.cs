@@ -17,6 +17,10 @@ public static class ConfiguracaoDaAplicacao
             IServicoDeAutenticacao,
             ServicoDeAutenticacao>();
 
+            servicos.AddScoped<
+            IServicoDePlanos,
+            ServicoDePlanos>();
+
         return servicos;
     }
 }
