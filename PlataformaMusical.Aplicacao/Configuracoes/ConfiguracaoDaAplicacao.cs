@@ -29,6 +29,10 @@ public static class ConfiguracaoDaAplicacao
             IServicoDeConsultaDoUsuario,
             ServicoDeConsultaDoUsuario>();
 
+            servicos.AddScoped<
+            IServicoDeCatalogo,
+            ServicoDeCatalogo>();
+
         return servicos;
     }
 }
