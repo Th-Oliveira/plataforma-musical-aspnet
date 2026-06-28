@@ -1,0 +1,18 @@
+using Microsoft.Extensions.DependencyInjection;
+using PlataformaMusical.Aplicacao.Interfaces.Servicos;
+using PlataformaMusical.Aplicacao.Servicos;
+
+namespace PlataformaMusical.Aplicacao.Configuracoes;
+
+public static class ConfiguracaoDaAplicacao
+{
+    public static IServiceCollection AdicionarAplicacao(
+        this IServiceCollection servicos)
+    {
+        servicos.AddScoped<
+            IServicoDeCadastroDeUsuario,
+            ServicoDeCadastroDeUsuario>();
+
+        return servicos;
+    }
+}

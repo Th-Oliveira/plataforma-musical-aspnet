@@ -4,6 +4,8 @@ using PlataformaMusical.Dominio.Interfaces;
 using PlataformaMusical.Infraestrutura.Dados;
 using PlataformaMusical.Dominio.Interfaces.Repositorios;
 using PlataformaMusical.Infraestrutura.Repositorios;
+using PlataformaMusical.Aplicacao.Interfaces.Seguranca;
+using PlataformaMusical.Infraestrutura.Seguranca;
 
 namespace PlataformaMusical.Infraestrutura.Configuracoes;
 
@@ -71,6 +73,10 @@ public static class ConfiguracaoDaInfraestrutura
         servicos.AddScoped<
             IRepositorioDeItensListaReproducao,
             RepositorioDeItensListaReproducao>();    
+        
+        servicos.AddScoped<
+            IProvedorDeHashDeSenha,
+            ProvedorDeHashDeSenha>();
 
         return servicos;
     }

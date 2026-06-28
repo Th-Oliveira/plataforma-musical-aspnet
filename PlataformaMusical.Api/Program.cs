@@ -1,8 +1,12 @@
 using PlataformaMusical.Infraestrutura.Configuracoes;
+using PlataformaMusical.Aplicacao.Configuracoes;
+using PlataformaMusical.Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+
+builder.Services.AdicionarAplicacao();
 
 string stringDeConexao =
     builder.Configuration.GetConnectionString(
@@ -23,6 +27,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<
+    TratamentoGlobalDeExcecoesMiddleware>();
 
 app.UseStaticFiles();
 
