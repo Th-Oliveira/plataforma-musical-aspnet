@@ -1,0 +1,111 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="1200"
+    height="800"
+    viewBox="0 0 1200 800"
+    role="img"
+    aria-labelledby="titulo descricao">
+
+    <title id="titulo">Circuito Lunar</title>
+    <desc id="descricao">Ilustração abstrata da banda fictícia Circuito Lunar.</desc>
+
+    <defs>
+        <linearGradient
+            id="fundo"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1">
+
+            <stop
+                offset="0%"
+                stop-color="#240046" />
+
+            <stop
+                offset="100%"
+                stop-color="#7B2CBF" />
+        </linearGradient>
+
+        <filter id="sombra">
+            <feDropShadow
+                dx="0"
+                dy="12"
+                stdDeviation="14"
+                flood-color="#000000"
+                flood-opacity="0.30" />
+        </filter>
+    </defs>
+
+    <rect
+        width="1200"
+        height="800"
+        fill="url(#fundo)" />
+
+    <circle
+        cx="1050"
+        cy="110"
+        r="230"
+        fill="#ffffff"
+        opacity="0.08" />
+
+    <circle
+        cx="110"
+        cy="730"
+        r="310"
+        fill="#ffffff"
+        opacity="0.06" />
+
+    <rect
+        x="90"
+        y="90"
+        width="1020"
+        height="620"
+        rx="48"
+        fill="#000000"
+        opacity="0.16"
+        filter="url(#sombra)" />
+
+    <circle
+        cx="600"
+        cy="300"
+        r="145"
+        fill="#ffffff"
+        opacity="0.14" />
+
+    <text
+        x="600"
+        y="350"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="150"
+        font-weight="700"
+        fill="#ffffff">
+
+        CL
+    </text>
+
+    <text
+        x="600"
+        y="545"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="72"
+        font-weight="700"
+        fill="#ffffff">
+
+        Circuito Lunar
+    </text>
+
+    <text
+        x="600"
+        y="610"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="30"
+        font-weight="400"
+        fill="#ffffff"
+        opacity="0.82">
+
+        Plataforma Musical
+    </text>
+</svg>

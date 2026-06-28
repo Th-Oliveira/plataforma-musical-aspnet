@@ -55,6 +55,40 @@ namespace PlataformaMusical.Infraestrutura.Dados.Migracoes
                         .HasDatabaseName("IX_Albuns_BandaId_Titulo");
 
                     b.ToTable("Albuns", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AnoLancamento = 2024,
+                            BandaId = 1,
+                            CaminhoCapa = "/midias/imagens/albuns/luzes-da-cidade.svg",
+                            Titulo = "Luzes da Cidade"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AnoLancamento = 2025,
+                            BandaId = 1,
+                            CaminhoCapa = "/midias/imagens/albuns/entre-ruas.svg",
+                            Titulo = "Entre Ruas"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AnoLancamento = 2023,
+                            BandaId = 2,
+                            CaminhoCapa = "/midias/imagens/albuns/mar-aberto.svg",
+                            Titulo = "Mar Aberto"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AnoLancamento = 2025,
+                            BandaId = 3,
+                            CaminhoCapa = "/midias/imagens/albuns/orbita.svg",
+                            Titulo = "Órbita"
+                        });
                 });
 
             modelBuilder.Entity("PlataformaMusical.Dominio.Entidades.Assinatura", b =>
@@ -120,6 +154,29 @@ namespace PlataformaMusical.Infraestrutura.Dados.Migracoes
                         .HasDatabaseName("IX_Bandas_Nome");
 
                     b.ToTable("Bandas", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CaminhoImagem = "/midias/imagens/bandas/aurora-urbana.svg",
+                            Descricao = "Banda de pop alternativo inspirada no cotidiano das grandes cidades.",
+                            Nome = "Aurora Urbana"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CaminhoImagem = "/midias/imagens/bandas/horizonte-azul.svg",
+                            Descricao = "Grupo instrumental com composições inspiradas no mar e em paisagens naturais.",
+                            Nome = "Horizonte Azul"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CaminhoImagem = "/midias/imagens/bandas/circuito-lunar.svg",
+                            Descricao = "Banda de música eletrônica com sonoridade espacial e experimental.",
+                            Nome = "Circuito Lunar"
+                        });
                 });
 
             modelBuilder.Entity("PlataformaMusical.Dominio.Entidades.BandaFavorita", b =>
@@ -236,6 +293,72 @@ namespace PlataformaMusical.Infraestrutura.Dados.Migracoes
                         .HasDatabaseName("IX_Musicas_AlbumId_Titulo");
 
                     b.ToTable("Musicas", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AlbumId = 1,
+                            CaminhoArquivo = "/midias/musicas/primeira-luz.wav",
+                            DuracaoEmSegundos = 192,
+                            Titulo = "Primeira Luz"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AlbumId = 1,
+                            CaminhoArquivo = "/midias/musicas/cidade-acordada.wav",
+                            DuracaoEmSegundos = 215,
+                            Titulo = "Cidade Acordada"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AlbumId = 2,
+                            CaminhoArquivo = "/midias/musicas/passos-no-asfalto.wav",
+                            DuracaoEmSegundos = 204,
+                            Titulo = "Passos no Asfalto"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AlbumId = 2,
+                            CaminhoArquivo = "/midias/musicas/ultimo-trem.wav",
+                            DuracaoEmSegundos = 228,
+                            Titulo = "Último Trem"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AlbumId = 3,
+                            CaminhoArquivo = "/midias/musicas/horizonte-distante.wav",
+                            DuracaoEmSegundos = 210,
+                            Titulo = "Horizonte Distante"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AlbumId = 3,
+                            CaminhoArquivo = "/midias/musicas/vento-do-norte.wav",
+                            DuracaoEmSegundos = 198,
+                            Titulo = "Vento do Norte"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AlbumId = 4,
+                            CaminhoArquivo = "/midias/musicas/gravidade-zero.wav",
+                            DuracaoEmSegundos = 222,
+                            Titulo = "Gravidade Zero"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AlbumId = 4,
+                            CaminhoArquivo = "/midias/musicas/sinais-da-lua.wav",
+                            DuracaoEmSegundos = 206,
+                            Titulo = "Sinais da Lua"
+                        });
                 });
 
             modelBuilder.Entity("PlataformaMusical.Dominio.Entidades.MusicaFavorita", b =>
@@ -291,6 +414,32 @@ namespace PlataformaMusical.Infraestrutura.Dados.Migracoes
                         .HasDatabaseName("IX_Planos_EstaAtivo");
 
                     b.ToTable("Planos", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descricao = "Plano individual com acesso ao catálogo musical e criação de listas de reprodução.",
+                            EstaAtivo = true,
+                            Nome = "Básico",
+                            Valor = 9.90m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descricao = "Plano com acesso completo ao catálogo, favoritos e listas de reprodução personalizadas.",
+                            EstaAtivo = true,
+                            Nome = "Premium",
+                            Valor = 19.90m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descricao = "Plano destinado ao uso familiar, com acesso completo às funcionalidades da plataforma.",
+                            EstaAtivo = true,
+                            Nome = "Família",
+                            Valor = 29.90m
+                        });
                 });
 
             modelBuilder.Entity("PlataformaMusical.Dominio.Entidades.Transacao", b =>

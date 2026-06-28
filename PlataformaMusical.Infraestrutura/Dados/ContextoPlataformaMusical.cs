@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PlataformaMusical.Dominio.Entidades;
 using PlataformaMusical.Dominio.Interfaces;
+using PlataformaMusical.Infraestrutura.Dados.CargaInicial;
 
 namespace PlataformaMusical.Infraestrutura.Dados;
 
@@ -46,6 +47,8 @@ public sealed class ContextoPlataformaMusical
 
         construtorDeModelos.ApplyConfigurationsFromAssembly(
             typeof(ContextoPlataformaMusical).Assembly);
+
+        construtorDeModelos.AdicionarCargaInicial();
     }
 
     public Task<int> SalvarAlteracoesAsync(

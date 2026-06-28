@@ -1,0 +1,157 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="800"
+    height="800"
+    viewBox="0 0 800 800"
+    role="img"
+    aria-labelledby="titulo descricao">
+
+    <title id="titulo">Entre Ruas</title>
+
+    <desc id="descricao">
+        Capa ilustrativa do álbum fictício Entre Ruas, da banda Aurora Urbana.
+    </desc>
+
+    <defs>
+        <linearGradient
+            id="fundo"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1">
+
+            <stop
+                offset="0%"
+                stop-color="#F9844A" />
+
+            <stop
+                offset="100%"
+                stop-color="#9D4EDD" />
+        </linearGradient>
+
+        <radialGradient
+            id="disco"
+            cx="50%"
+            cy="50%"
+            r="50%">
+
+            <stop
+                offset="0%"
+                stop-color="#ffffff"
+                stop-opacity="0.28" />
+
+            <stop
+                offset="55%"
+                stop-color="#ffffff"
+                stop-opacity="0.10" />
+
+            <stop
+                offset="100%"
+                stop-color="#000000"
+                stop-opacity="0.20" />
+        </radialGradient>
+
+        <filter id="sombra">
+            <feDropShadow
+                dx="0"
+                dy="16"
+                stdDeviation="18"
+                flood-color="#000000"
+                flood-opacity="0.32" />
+        </filter>
+    </defs>
+
+    <rect
+        width="800"
+        height="800"
+        fill="url(#fundo)" />
+
+    <circle
+        cx="690"
+        cy="100"
+        r="190"
+        fill="#ffffff"
+        opacity="0.07" />
+
+    <circle
+        cx="90"
+        cy="730"
+        r="230"
+        fill="#ffffff"
+        opacity="0.05" />
+
+    <rect
+        x="65"
+        y="65"
+        width="670"
+        height="670"
+        rx="38"
+        fill="#000000"
+        opacity="0.14"
+        filter="url(#sombra)" />
+
+    <circle
+        cx="400"
+        cy="310"
+        r="165"
+        fill="url(#disco)"
+        stroke="#ffffff"
+        stroke-width="5"
+        stroke-opacity="0.34" />
+
+    <circle
+        cx="400"
+        cy="310"
+        r="45"
+        fill="#ffffff"
+        opacity="0.82" />
+
+    <text
+        x="400"
+        y="335"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="66"
+        font-weight="700"
+        fill="#9D4EDD">
+
+        ER
+    </text>
+
+    <text
+        x="400"
+        y="555"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="58"
+        font-weight="700"
+        fill="#ffffff">
+
+        Entre Ruas
+    </text>
+
+    <text
+        x="400"
+        y="620"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="30"
+        font-weight="500"
+        fill="#ffffff"
+        opacity="0.88">
+
+        Aurora Urbana
+    </text>
+
+    <text
+        x="400"
+        y="670"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="24"
+        fill="#ffffff"
+        opacity="0.68">
+
+        2025
+    </text>
+</svg>
