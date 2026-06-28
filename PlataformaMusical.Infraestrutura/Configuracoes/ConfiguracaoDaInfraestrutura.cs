@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PlataformaMusical.Dominio.Interfaces;
 using PlataformaMusical.Infraestrutura.Dados;
+using PlataformaMusical.Dominio.Interfaces.Repositorios;
+using PlataformaMusical.Infraestrutura.Repositorios;
 
 namespace PlataformaMusical.Infraestrutura.Configuracoes;
 
@@ -25,6 +27,50 @@ public static class ConfiguracaoDaInfraestrutura
             provedorDeServicos =>
                 provedorDeServicos.GetRequiredService<
                     ContextoPlataformaMusical>());
+
+        servicos.AddScoped<
+            IRepositorioDeUsuarios,
+            RepositorioDeUsuarios>();
+
+        servicos.AddScoped<
+            IRepositorioDePlanos,
+            RepositorioDePlanos>();
+
+        servicos.AddScoped<
+            IRepositorioDeAssinaturas,
+            RepositorioDeAssinaturas>();
+
+        servicos.AddScoped<
+            IRepositorioDeTransacoes,
+            RepositorioDeTransacoes>();
+
+        servicos.AddScoped<
+            IRepositorioDeBandas,
+            RepositorioDeBandas>();
+
+        servicos.AddScoped<
+            IRepositorioDeAlbuns,
+            RepositorioDeAlbuns>();
+
+        servicos.AddScoped<
+            IRepositorioDeMusicas,
+            RepositorioDeMusicas>();
+
+        servicos.AddScoped<
+            IRepositorioDeMusicasFavoritas,
+            RepositorioDeMusicasFavoritas>();
+
+        servicos.AddScoped<
+            IRepositorioDeBandasFavoritas,
+            RepositorioDeBandasFavoritas>();
+
+        servicos.AddScoped<
+            IRepositorioDeListasReproducao,
+            RepositorioDeListasReproducao>();
+
+        servicos.AddScoped<
+            IRepositorioDeItensListaReproducao,
+            RepositorioDeItensListaReproducao>();    
 
         return servicos;
     }
