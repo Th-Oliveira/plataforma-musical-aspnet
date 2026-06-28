@@ -26,6 +26,14 @@ public sealed class TratamentoGlobalDeExcecoesMiddleware
         {
             await _proximo(contexto);
         }
+        catch (ExcecaoDeAutenticacao excecao)
+        {
+            await EscreverProblemaAsync(
+                contexto,
+                StatusCodes.Status401Unauthorized,
+                "Não foi possível realizar o login.",
+                excecao.Message);
+        }
         catch (ExcecaoDeAplicacao excecao)
         {
             await EscreverProblemaAsync(

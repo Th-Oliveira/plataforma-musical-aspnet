@@ -13,6 +13,10 @@ public static class ConfiguracaoDaAplicacao
             IServicoDeCadastroDeUsuario,
             ServicoDeCadastroDeUsuario>();
 
+            servicos.AddScoped<
+            IServicoDeAutenticacao,
+            ServicoDeAutenticacao>();
+
         return servicos;
     }
 }
