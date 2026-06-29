@@ -37,6 +37,10 @@ public static class ConfiguracaoDaAplicacao
             IServicoDeFavoritos,
             ServicoDeFavoritos>();
 
+            servicos.AddScoped<
+            IServicoDeListasReproducao,
+            ServicoDeListasReproducao>();
+
         return servicos;
     }
 }
