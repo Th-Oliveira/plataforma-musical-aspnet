@@ -1,0 +1,109 @@
+@model PlataformaMusical.Apresentacao.Mvc.Models.Autenticacao.LoginViewModel
+
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<div class="pagina-autenticacao">
+    <div class="cartao-autenticacao">
+        <div class="autenticacao-identidade">
+            <div class="autenticacao-icone">
+                ♪
+            </div>
+
+            <h1>
+                Plataforma Musical
+            </h1>
+
+            <p>
+                Entre para explorar o catálogo, organizar
+                seus favoritos e criar listas de reprodução.
+            </p>
+        </div>
+
+        <div class="autenticacao-formulario">
+            <h2>
+                Entrar
+            </h2>
+
+            <p class="text-muted">
+                Informe suas credenciais para continuar.
+            </p>
+
+            <form
+                asp-controller="Autenticacao"
+                asp-action="Login"
+                method="post">
+
+                <input
+                    asp-for="UrlRetorno"
+                    type="hidden" />
+
+                <div
+                    asp-validation-summary="ModelOnly"
+                    class="alert alert-danger"
+                    role="alert">
+                </div>
+
+                <div class="mb-3">
+                    <label
+                        asp-for="Email"
+                        class="form-label">
+                    </label>
+
+                    <input
+                        asp-for="Email"
+                        class="form-control form-control-lg"
+                        autocomplete="email"
+                        placeholder="usuario@exemplo.com" />
+
+                    <span
+                        asp-validation-for="Email"
+                        class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label
+                        asp-for="Senha"
+                        class="form-label">
+                    </label>
+
+                    <input
+                        asp-for="Senha"
+                        class="form-control form-control-lg"
+                        autocomplete="current-password"
+                        placeholder="Digite sua senha" />
+
+                    <span
+                        asp-validation-for="Senha"
+                        class="text-danger">
+                    </span>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-plataforma btn-lg w-100">
+                    Entrar
+                </button>
+            </form>
+
+            <div class="credenciais-demonstracao">
+                <strong>Conta de demonstração</strong>
+
+                <span>
+                    usuario.demo@plataformamusical.local
+                </span>
+
+                <span>
+                    Senha123
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,201 @@
+@model PlataformaMusical.Apresentacao.Mvc.Models.Favoritos.FavoritosViewModel
+
+@{
+    ViewData["Title"] = "Favoritos";
+
+    string ObterUrlMidia(string caminho)
+    {
+        return
+            $"{Model.UrlBaseApi}/" +
+            $"{caminho.TrimStart('/')}";
+    }
+
+    string urlRetorno =
+        Context.Request.Path +
+        Context.Request.QueryString;
+}
+
+<section class="cabecalho-pagina">
+    <span class="titulo-secao-legenda">
+        Sua biblioteca
+    </span>
+
+    <h1>
+        Meus favoritos
+    </h1>
+
+    <p>
+        Consulte e organize as bandas e músicas que você salvou.
+    </p>
+
+    <span class="contador-catalogo">
+        @Model.QuantidadeTotal itens
+    </span>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemErro))
+{
+    <div class="alert alert-danger mt-4">
+        <strong>
+            Não foi possível carregar os favoritos.
+        </strong>
+
+        <div>
+            @Model.MensagemErro
+        </div>
+    </div>
+}
+else
+{
+    <section class="secao-catalogo">
+        <div class="titulo-secao">
+            <div>
+                <span class="titulo-secao-legenda">
+                    Artistas
+                </span>
+
+                <h2>
+                    Bandas favoritas
+                </h2>
+            </div>
+
+            <span class="contador-catalogo">
+                @Model.Bandas.Count
+            </span>
+        </div>
+
+        @if (Model.Bandas.Count == 0)
+        {
+            <div class="estado-vazio">
+                Você ainda não adicionou bandas aos favoritos.
+            </div>
+        }
+        else
+        {
+            <div class="grade-bandas">
+                @foreach (var banda in Model.Bandas)
+                {
+                    <article class="cartao-banda">
+                        <img
+                            src="@ObterUrlMidia(banda.CaminhoImagem)"
+                            alt="Imagem da banda @banda.Nome"
+                            class="imagem-banda"
+                            loading="lazy" />
+
+                        <div class="conteudo-banda">
+                            <h3>
+                                @banda.Nome
+                            </h3>
+
+                            <p>
+                                @banda.Descricao
+                            </p>
+
+                            <form
+                                asp-controller="Favoritos"
+                                asp-action="RemoverBanda"
+                                asp-route-bandaId="@banda.Id"
+                                method="post"
+                                class="mt-3">
+
+                                <input
+                                    type="hidden"
+                                    name="urlRetorno"
+                                    value="@urlRetorno" />
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                    Remover dos favoritos
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="secao-catalogo">
+        <div class="titulo-secao">
+            <div>
+                <span class="titulo-secao-legenda">
+                    Faixas
+                </span>
+
+                <h2>
+                    Músicas favoritas
+                </h2>
+            </div>
+
+            <span class="contador-catalogo">
+                @Model.Musicas.Count
+            </span>
+        </div>
+
+        @if (Model.Musicas.Count == 0)
+        {
+            <div class="estado-vazio">
+                Você ainda não adicionou músicas aos favoritos.
+            </div>
+        }
+        else
+        {
+            <div class="lista-musicas">
+                @foreach (var musica in Model.Musicas)
+                {
+                    <article class="item-musica item-musica-favorita">
+                        <img
+                            src="@ObterUrlMidia(musica.CaminhoCapa)"
+                            alt="Capa do álbum @musica.TituloAlbum"
+                            class="capa-musica"
+                            loading="lazy" />
+
+                        <div class="informacoes-musica">
+                            <h3>
+                                @musica.Titulo
+                            </h3>
+
+                            <p>
+                                @musica.NomeBanda
+                                <span aria-hidden="true">•</span>
+                                @musica.TituloAlbum
+                            </p>
+                        </div>
+
+                        <span class="duracao-musica">
+                            @musica.DuracaoFormatada
+                        </span>
+
+                        <button
+                            type="button"
+                            class="botao-reproducao"
+                            title="Botão visual de reprodução">
+                            ▶
+                        </button>
+
+                        <form
+                            asp-controller="Favoritos"
+                            asp-action="RemoverMusica"
+                            asp-route-musicaId="@musica.Id"
+                            method="post">
+
+                            <input
+                                type="hidden"
+                                name="urlRetorno"
+                                value="@urlRetorno" />
+
+                            <button
+                                type="submit"
+                                class="botao-remover-favorito"
+                                title="Remover dos favoritos"
+                                aria-label="Remover @musica.Titulo dos favoritos">
+                                ×
+                            </button>
+                        </form>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+}

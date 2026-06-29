@@ -1,0 +1,252 @@
+@model PlataformaMusical.Apresentacao.Mvc.Models.Catalogo.BuscaCatalogoViewModel
+
+@{
+    ViewData["Title"] = "Buscar";
+
+    string ObterUrlMidia(string caminho)
+    {
+        return
+            $"{Model.UrlBaseApi}/" +
+            $"{caminho.TrimStart('/')}";
+    }
+
+    string urlRetorno =
+        $"{Context.Request.Path}" +
+        $"{Context.Request.QueryString}";
+}
+
+<section class="cabecalho-busca">
+    <span class="titulo-secao-legenda">
+        Descubra novos sons
+    </span>
+
+    <h1>
+        Buscar no catálogo
+    </h1>
+
+    <p>
+        Pesquise pelo nome de uma banda ou pelo título
+        de uma música.
+    </p>
+
+    <form
+        asp-controller="Catalogo"
+        asp-action="Busca"
+        method="get"
+        class="form-busca-pagina">
+
+        <input
+            type="search"
+            name="termo"
+            value="@Model.Termo"
+            class="form-control form-control-lg"
+            placeholder="Exemplo: Lua, Aurora ou Horizonte"
+            maxlength="200"
+            required
+            autofocus />
+
+        <button
+            type="submit"
+            class="btn btn-plataforma btn-lg">
+            Buscar
+        </button>
+    </form>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemErro))
+{
+    <div
+        class="alert alert-danger mt-4"
+        role="alert">
+
+        <strong>
+            Não foi possível realizar a busca.
+        </strong>
+
+        <div>
+            @Model.MensagemErro
+        </div>
+    </div>
+}
+else if (!Model.PesquisaRealizada)
+{
+    <div class="estado-vazio estado-busca">
+        Digite um termo acima para pesquisar bandas e músicas.
+    </div>
+}
+else
+{
+    <div class="resumo-busca">
+        <div>
+            Resultados para
+            <strong>“@Model.Termo”</strong>
+        </div>
+
+        <span class="contador-catalogo">
+            @Model.QuantidadeResultados resultados
+        </span>
+    </div>
+
+    @if (Model.QuantidadeResultados == 0)
+    {
+        <div class="estado-vazio estado-busca">
+            Nenhuma banda ou música foi encontrada para
+            <strong>“@Model.Termo”</strong>.
+        </div>
+    }
+    else
+    {
+        <section class="secao-catalogo">
+            <div class="titulo-secao">
+                <div>
+                    <span class="titulo-secao-legenda">
+                        Artistas
+                    </span>
+
+                    <h2>
+                        Bandas encontradas
+                    </h2>
+                </div>
+
+                <span class="contador-catalogo">
+                    @Model.Bandas.Count
+                </span>
+            </div>
+
+            @if (Model.Bandas.Count == 0)
+            {
+                <div class="estado-vazio">
+                    Nenhuma banda corresponde ao termo pesquisado.
+                </div>
+            }
+            else
+            {
+                <div class="grade-bandas">
+                    @foreach (var banda in Model.Bandas)
+                    {
+                        <article class="cartao-banda">
+                            <img
+                                src="@ObterUrlMidia(banda.CaminhoImagem)"
+                                alt="Imagem da banda @banda.Nome"
+                                class="imagem-banda"
+                                loading="lazy" />
+
+                            <div class="conteudo-banda">
+                                <h3>
+                                    @banda.Nome
+                                </h3>
+
+                                <p>
+                                    @banda.Descricao
+                                </p>
+
+                                <form
+                                    asp-controller="Favoritos"
+                                    asp-action="AdicionarBanda"
+                                    asp-route-bandaId="@banda.Id"
+                                    method="post"
+                                    class="mt-3">
+
+                                    <input
+                                        type="hidden"
+                                        name="urlRetorno"
+                                        value="@urlRetorno" />
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-outline-primary btn-sm">
+                                        Adicionar aos favoritos
+                                    </button>
+                                </form>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="secao-catalogo">
+            <div class="titulo-secao">
+                <div>
+                    <span class="titulo-secao-legenda">
+                        Faixas
+                    </span>
+
+                    <h2>
+                        Músicas encontradas
+                    </h2>
+                </div>
+
+                <span class="contador-catalogo">
+                    @Model.Musicas.Count
+                </span>
+            </div>
+
+            @if (Model.Musicas.Count == 0)
+            {
+                <div class="estado-vazio">
+                    Nenhuma música corresponde ao termo pesquisado.
+                </div>
+            }
+            else
+            {
+                <div class="lista-musicas">
+                    @foreach (var musica in Model.Musicas)
+                    {
+                        <article class="item-musica item-musica-com-favorito">
+                            <img
+                                src="@ObterUrlMidia(musica.CaminhoCapa)"
+                                alt="Capa do álbum @musica.TituloAlbum"
+                                class="capa-musica"
+                                loading="lazy" />
+
+                            <div class="informacoes-musica">
+                                <h3>
+                                    @musica.Titulo
+                                </h3>
+
+                                <p>
+                                    @musica.NomeBanda
+                                    <span aria-hidden="true">•</span>
+                                    @musica.TituloAlbum
+                                </p>
+                            </div>
+
+                            <span class="duracao-musica">
+                                @musica.DuracaoFormatada
+                            </span>
+
+                            <button
+                                type="button"
+                                class="botao-reproducao"
+                                title="Botão visual de reprodução"
+                                aria-label="Reproduzir @musica.Titulo">
+                                ▶
+                            </button>
+
+                            <form
+                                asp-controller="Favoritos"
+                                asp-action="AdicionarMusica"
+                                asp-route-musicaId="@musica.Id"
+                                method="post">
+
+                                <input
+                                    type="hidden"
+                                    name="urlRetorno"
+                                    value="@urlRetorno" />
+
+                                <button
+                                    type="submit"
+                                    class="botao-favorito"
+                                    title="Adicionar aos favoritos"
+                                    aria-label="Adicionar @musica.Titulo aos favoritos">
+                                    ♡
+                                </button>
+                            </form>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    }
+}

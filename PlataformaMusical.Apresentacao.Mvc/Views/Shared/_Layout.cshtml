@@ -1,50 +1,190 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Http
+@using PlataformaMusical.Apresentacao.Mvc.Sessao
+
+@{
+    int? usuarioId =
+        Context.Session.GetInt32(
+            ChavesDaSessao.UsuarioId);
+
+    string? usuarioNome =
+        Context.Session.GetString(
+            ChavesDaSessao.UsuarioNome);
+
+    bool usuarioAutenticado =
+        usuarioId.HasValue;
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PlataformaMusical.Apresentacao.Mvc</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - Plataforma Musical
+    </title>
+
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/PlataformaMusical.Apresentacao.Mvc.styles.css" asp-append-version="true" />
+
+    <link
+        rel="stylesheet"
+        href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link
+        rel="stylesheet"
+        href="~/css/site.css"
+        asp-append-version="true" />
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">PlataformaMusical.Apresentacao.Mvc</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
+    <header class="cabecalho-principal">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid px-3 px-md-4">
+                <a
+                    class="navbar-brand marca-plataforma"
+                    asp-controller="Home"
+                    asp-action="Index">
+
+                    <span class="marca-icone">
+                        ♪
+                    </span>
+
+                    <span>
+                        Plataforma Musical
+                    </span>
+                </a>
+
+                @if (usuarioAutenticado)
+                {
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal"
+                        aria-expanded="false"
+                        aria-label="Abrir navegação">
+
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div
+                        id="menuPrincipal"
+                        class="collapse navbar-collapse">
+
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link"
+                                    asp-controller="Home"
+                                    asp-action="Index">
+                                    Início
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link"
+                                    asp-controller="Favoritos"
+                                    asp-action="Index">
+                                    Favoritos
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link"
+                                    asp-controller="ListasReproducao"
+                                    asp-action="Index">
+                                    Listas
+                                </a>
+                            </li>
+                        </ul>
+
+                        <form
+                            asp-controller="Catalogo"
+                            asp-action="Busca"
+                            method="get"
+                            class="form-busca-cabecalho"
+                            role="search">
+
+                            <input
+                                type="search"
+                                name="termo"
+                                value="@Context.Request.Query["termo"]"
+                                class="form-control form-control-sm"
+                                placeholder="Buscar músicas ou bandas"
+                                aria-label="Buscar músicas ou bandas"
+                                maxlength="200"
+                                required />
+
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-busca-cabecalho">
+                                Buscar
+                            </button>
+                        </form>
+
+                        <div
+                            class="d-flex flex-column flex-lg-row
+                                   align-items-lg-center gap-3">
+
+                            <span class="usuario-logado">
+                                Olá,
+                                <strong>@usuarioNome</strong>
+                            </span>
+
+                            <form
+                                asp-controller="Autenticacao"
+                                asp-action="Sair"
+                                method="post"
+                                class="m-0">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-outline-light btn-sm">
+                                    Sair
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main class="conteudo-principal">
         <div class="container">
-            &copy; 2026 - PlataformaMusical.Apresentacao.Mvc - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <partial name="_Mensagens" />
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="rodape-principal">
+        <div class="container rodape-conteudo">
+            <span>
+                © 2026 Plataforma Musical
+            </span>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+
+    <script
+        src="~/lib/jquery/dist/jquery.min.js">
+    </script>
+
+    <script
+        src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script
+        src="~/js/site.js"
+        asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false)
 </body>
 </html>

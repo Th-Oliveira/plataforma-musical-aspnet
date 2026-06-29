@@ -1,0 +1,204 @@
+@model PlataformaMusical.Apresentacao.Mvc.Models.ListasReproducao.ListaReproducaoDetalhesViewModel
+
+@{
+    ViewData["Title"] = Model.Lista.Nome;
+
+    string ObterUrlMidia(string caminho)
+    {
+        return
+            $"{Model.UrlBaseApi}/" +
+            $"{caminho.TrimStart('/')}";
+    }
+}
+
+<section class="cabecalho-pagina">
+    <a
+        asp-controller="ListasReproducao"
+        asp-action="Index"
+        class="link-voltar">
+        ← Voltar para minhas listas
+    </a>
+
+    <span class="titulo-secao-legenda">
+        Lista de reprodução
+    </span>
+
+    <h1>
+        @Model.Lista.Nome
+    </h1>
+
+    @if (string.IsNullOrWhiteSpace(
+        Model.Lista.Descricao))
+    {
+        <p class="descricao-lista-vazia">
+            Esta lista não possui descrição.
+        </p>
+    }
+    else
+    {
+        <p>
+            @Model.Lista.Descricao
+        </p>
+    }
+
+    <div class="informacoes-detalhes-lista">
+        <span class="contador-catalogo">
+            @Model.Lista.QuantidadeMusicas
+            @(Model.Lista.QuantidadeMusicas == 1
+                ? "música"
+                : "músicas")
+        </span>
+
+        <span>
+            Criada em
+            @(Model.Lista.DataCriacao
+                .ToLocalTime()
+                .ToString("dd/MM/yyyy"))
+        </span>
+    </div>
+</section>
+
+<section class="cartao-adicionar-musica">
+    <div>
+        <span class="titulo-secao-legenda">
+            Adicionar faixa
+        </span>
+
+        <h2>
+            Incluir música
+        </h2>
+
+        <p>
+            Selecione uma música que ainda não esteja
+            nesta lista de reprodução.
+        </p>
+    </div>
+
+    @if (Model.MusicasDisponiveis.Count == 0)
+    {
+        <div class="estado-vazio">
+            Todas as músicas disponíveis já estão nesta lista.
+        </div>
+    }
+    else
+    {
+        <form
+            asp-controller="ListasReproducao"
+            asp-action="AdicionarMusica"
+            asp-route-listaReproducaoId="@Model.Lista.Id"
+            method="post"
+            class="form-adicionar-musica">
+
+            <select
+                name="musicaId"
+                class="form-select"
+                required>
+
+                <option value="">
+                    Selecione uma música
+                </option>
+
+                @foreach (
+                    var musica in
+                        Model.MusicasDisponiveis)
+                {
+                    <option value="@musica.Id">
+                        @musica.Titulo —
+                        @musica.NomeBanda —
+                        @musica.TituloAlbum
+                    </option>
+                }
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-plataforma">
+                Adicionar
+            </button>
+        </form>
+    }
+</section>
+
+<section class="secao-catalogo">
+    <div class="titulo-secao">
+        <div>
+            <span class="titulo-secao-legenda">
+                Faixas
+            </span>
+
+            <h2>
+                Músicas da lista
+            </h2>
+        </div>
+
+        <span class="contador-catalogo">
+            @Model.Lista.Musicas.Count
+        </span>
+    </div>
+
+    @if (Model.Lista.Musicas.Count == 0)
+    {
+        <div class="estado-vazio">
+            Esta lista ainda não possui músicas.
+        </div>
+    }
+    else
+    {
+        <div class="lista-musicas">
+            @foreach (
+                var musica in
+                    Model.Lista.Musicas)
+            {
+                <article
+                    class="item-musica item-musica-favorita">
+
+                    <img
+                        src="@ObterUrlMidia(musica.CaminhoCapa)"
+                        alt="Capa do álbum @musica.TituloAlbum"
+                        class="capa-musica"
+                        loading="lazy" />
+
+                    <div class="informacoes-musica">
+                        <h3>
+                            @musica.Titulo
+                        </h3>
+
+                        <p>
+                            @musica.NomeBanda
+                            <span aria-hidden="true">•</span>
+                            @musica.TituloAlbum
+                        </p>
+                    </div>
+
+                    <span class="duracao-musica">
+                        @musica.DuracaoFormatada
+                    </span>
+
+                    <button
+                        type="button"
+                        class="botao-reproducao"
+                        title="Botão visual de reprodução"
+                        aria-label="Reproduzir @musica.Titulo">
+                        ▶
+                    </button>
+
+                    <form
+                        asp-controller="ListasReproducao"
+                        asp-action="RemoverMusica"
+                        asp-route-listaReproducaoId="@Model.Lista.Id"
+                        asp-route-musicaId="@musica.Id"
+                        method="post">
+
+                        <button
+                            type="submit"
+                            class="botao-remover-favorito"
+                            title="Remover da lista"
+                            aria-label="Remover @musica.Titulo da lista">
+                            ×
+                        </button>
+                    </form>
+                </article>
+            }
+        </div>
+    }
+</section>

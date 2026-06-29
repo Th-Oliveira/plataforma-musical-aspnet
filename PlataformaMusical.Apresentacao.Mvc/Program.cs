@@ -1,20 +1,68 @@
+using PlataformaMusical.Apresentacao.Mvc.Servicos.Api;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(
+    opcoes =>
+    {
+        opcoes.Cookie.Name =
+            ".PlataformaMusical.Sessao";
+
+        opcoes.Cookie.HttpOnly = true;
+        opcoes.Cookie.IsEssential = true;
+
+        opcoes.IdleTimeout =
+            TimeSpan.FromMinutes(30);
+    });
+
+builder.Services.AddHttpClient<
+    IClienteApi,
+    ClienteApi>(
+        (provedorServicos, clienteHttp) =>
+        {
+            IConfiguration configuracao =
+                provedorServicos
+                    .GetRequiredService<IConfiguration>();
+
+            string? urlBase =
+                configuracao[
+                    "ApiPlataformaMusical:UrlBase"];
+
+            if (string.IsNullOrWhiteSpace(urlBase))
+            {
+                throw new InvalidOperationException(
+                    "A URL base da API não foi configurada.");
+            }
+
+            string urlNormalizada =
+                urlBase.EndsWith('/')
+                    ? urlBase
+                    : $"{urlBase}/";
+
+            clienteHttp.BaseAddress =
+                new Uri(
+                    urlNormalizada,
+                    UriKind.Absolute);
+
+            clienteHttp.Timeout =
+                TimeSpan.FromSeconds(30);
+        });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
 app.UseRouting();
+
+app.UseSession();
 
 app.UseAuthorization();
 
@@ -22,8 +70,8 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern:
+        "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

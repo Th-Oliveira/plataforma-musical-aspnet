@@ -1,0 +1,198 @@
+@model PlataformaMusical.Apresentacao.Mvc.Models.ListasReproducao.ListasReproducaoViewModel
+
+@{
+    ViewData["Title"] = "Listas de reprodução";
+}
+
+<section class="cabecalho-pagina">
+    <span class="titulo-secao-legenda">
+        Sua biblioteca
+    </span>
+
+    <h1>
+        Listas de reprodução
+    </h1>
+
+    <p>
+        Crie coleções personalizadas e organize suas
+        músicas da maneira que preferir.
+    </p>
+
+    <span class="contador-catalogo">
+        @Model.Listas.Count listas
+    </span>
+</section>
+
+<div class="grade-listas-pagina">
+    <section class="cartao-formulario-lista">
+        <span class="titulo-secao-legenda">
+            Nova coleção
+        </span>
+
+        <h2>
+            Criar lista
+        </h2>
+
+        <p class="text-muted">
+            Escolha um nome e, opcionalmente, descreva
+            o propósito desta lista.
+        </p>
+
+        <form
+            asp-controller="ListasReproducao"
+            asp-action="Criar"
+            method="post">
+
+            <div
+                asp-validation-summary="ModelOnly"
+                class="alert alert-danger"
+                role="alert">
+            </div>
+
+            <div class="mb-3">
+                <label
+                    asp-for="NovaLista.Nome"
+                    class="form-label">
+                </label>
+
+                <input
+                    asp-for="NovaLista.Nome"
+                    name="Nome"
+                    class="form-control"
+                    placeholder="Exemplo: Músicas para estudar"
+                    maxlength="120" />
+
+                <span
+                    asp-validation-for="NovaLista.Nome"
+                    class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <label
+                    asp-for="NovaLista.Descricao"
+                    class="form-label">
+                </label>
+
+                <textarea
+                    asp-for="NovaLista.Descricao"
+                    name="Descricao"
+                    class="form-control"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Escreva uma breve descrição">
+                </textarea>
+
+                <span
+                    asp-validation-for="NovaLista.Descricao"
+                    class="text-danger">
+                </span>
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-plataforma w-100">
+                Criar lista
+            </button>
+        </form>
+    </section>
+
+    <section class="secao-listas-usuario">
+        <div class="titulo-secao">
+            <div>
+                <span class="titulo-secao-legenda">
+                    Coleções
+                </span>
+
+                <h2>
+                    Minhas listas
+                </h2>
+            </div>
+
+            <span class="contador-catalogo">
+                @Model.Listas.Count
+            </span>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.MensagemErro))
+        {
+            <div class="alert alert-danger">
+                <strong>
+                    Não foi possível carregar suas listas.
+                </strong>
+
+                <div>
+                    @Model.MensagemErro
+                </div>
+            </div>
+        }
+        else if (Model.Listas.Count == 0)
+        {
+            <div class="estado-vazio">
+                Você ainda não criou nenhuma lista de reprodução.
+            </div>
+        }
+        else
+        {
+            <div class="grade-listas">
+                @foreach (var lista in Model.Listas)
+                {
+                    <article class="cartao-lista">
+                        <div class="icone-lista">
+                            ♪
+                        </div>
+
+                        <div class="conteudo-lista">
+                            <h3>
+                                @lista.Nome
+                            </h3>
+
+                            @if (string.IsNullOrWhiteSpace(
+                                lista.Descricao))
+                            {
+                                <p class="descricao-lista-vazia">
+                                    Lista sem descrição.
+                                </p>
+                            }
+                            else
+                            {
+                                <p>
+                                    @lista.Descricao
+                                </p>
+                            }
+                        </div>
+
+                        <div class="rodape-cartao-lista">
+                            <span>
+                                @lista.QuantidadeMusicas
+                                @(lista.QuantidadeMusicas == 1
+                                    ? "música"
+                                    : "músicas")
+                            </span>
+
+                            <span>
+                                Criada em
+                                @(lista.DataCriacao
+                                    .ToLocalTime()
+                                    .ToString("dd/MM/yyyy HH:mm"))
+                            </span>
+                        </div>
+                        
+                        <a
+                            asp-controller="ListasReproducao"
+                            asp-action="Detalhes"
+                            asp-route-listaReproducaoId="@lista.Id"
+                            class="btn btn-outline-primary btn-sm mt-3">
+                            Abrir lista
+                        </a>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
