@@ -39,7 +39,6 @@ O usuário autenticado poderá:
 * visualizar suas listas de reprodução;
 * adicionar músicas a uma lista;
 * remover músicas de uma lista;
-* excluir uma lista;
 * realizar logout.
 
 ### 2.3 Gateway de pagamento simulado
@@ -82,7 +81,6 @@ O gateway devolverá um resultado informando se o pagamento foi aprovado ou nega
 | UC22   | Visualizar detalhes de uma lista  | Usuário autenticado                    |
 | UC23   | Adicionar música à lista          | Usuário autenticado                    |
 | UC24   | Remover música da lista           | Usuário autenticado                    |
-| UC25   | Excluir lista de reprodução       | Usuário autenticado                    |
 
 ## 4. Regras gerais
 
@@ -92,7 +90,7 @@ O gateway devolverá um resultado informando se o pagamento foi aprovado ou nega
 4. Uma música não poderá ser adicionada duas vezes aos favoritos do mesmo usuário.
 5. Uma banda não poderá ser adicionada duas vezes aos favoritos do mesmo usuário.
 6. Uma música não poderá aparecer duas vezes na mesma lista de reprodução.
-7. O usuário somente poderá alterar e excluir suas próprias listas.
+7. O usuário somente poderá visualizar suas próprias listas e gerenciar as músicas associadas a elas.
 8. Uma assinatura somente será ativada quando o gateway simulado aprovar o pagamento.
 9. Um pagamento negado não ativará a assinatura.
 10. O botão de reprodução será apenas visual e não executará o arquivo de áudio.
@@ -142,9 +140,10 @@ Visitante.
 3. O visitante informa seu nome, e-mail, senha e confirmação da senha.
 4. O sistema valida os dados informados.
 5. O sistema verifica se o endereço de e-mail já está cadastrado.
-6. O sistema cria o usuário.
-7. O sistema informa que a conta foi criada com sucesso.
-8. O visitante é direcionado para a página de login.
+6. O sistema cria o usuário e armazena o hash da senha.
+7. O sistema cria uma sessão autenticada utilizando o identificador, o nome e o e-mail do usuário cadastrado.
+8. O usuário é direcionado para a página inicial.
+9. O sistema apresenta uma mensagem informando que a conta foi criada com sucesso.
 
 ### Fluxos alternativos
 
@@ -176,7 +175,8 @@ Visitante.
 
 * Um novo usuário é armazenado no banco de dados.
 * O e-mail do usuário não poderá ser utilizado em outro cadastro.
-* O usuário ainda precisará realizar login para acessar as funcionalidades privadas.
+* Uma sessão autenticada fica ativa para o usuário recém-cadastrado.
+* O usuário pode acessar imediatamente as funcionalidades privadas da plataforma.
 
 ---
 
@@ -263,20 +263,21 @@ Não existem entradas obrigatórias.
 1. O usuário seleciona a opção de logout.
 2. O sistema encerra a sessão atual.
 3. Os dados do usuário são removidos da sessão.
-4. O usuário é direcionado para a página inicial.
-5. O menu volta a apresentar somente as opções públicas.
+4. O usuário é direcionado para a página de login.
+5. O sistema apresenta uma mensagem informando que a saída foi realizada.
 
 ### Fluxos alternativos
 
 #### Sessão já encerrada
 
 1. O sistema não encontra uma sessão autenticada.
-2. O usuário é direcionado para a página inicial.
+2. O usuário permanece ou é direcionado para a página de login.
 
 ### Pós-condições
 
 * O usuário deixa de estar autenticado.
 * As páginas privadas deixam de estar disponíveis.
+* Um novo login será necessário para acessar novamente as funcionalidades privadas.
 
 ---
 
@@ -419,43 +420,49 @@ Usuário autenticado.
 ### Fluxo principal
 
 1. O usuário acessa a página de planos.
-2. O usuário seleciona um plano.
-3. O frontend envia o identificador do plano para a Web API.
-4. A API identifica o usuário atual.
-5. A API consulta o plano escolhido.
-6. O sistema apresenta uma confirmação contendo:
-
-   * nome do usuário;
-   * nome do plano;
-   * valor do plano.
-7. O usuário confirma que deseja continuar.
-8. O sistema inicia o caso de uso de autorização do pagamento.
+2. O sistema apresenta os planos ativos, seus nomes e seus valores.
+3. O sistema identifica o plano atual do usuário, caso exista.
+4. O usuário seleciona a opção de contratar ou trocar para um plano diferente.
+5. O frontend envia à Web API o identificador do usuário e o identificador do plano.
+6. A API valida a existência do usuário e do plano.
+7. A API inicia a autorização da transação no gateway simulado.
+8. O sistema registra o resultado da transação.
+9. A página de planos é atualizada.
+10. O sistema apresenta a mensagem de aprovação ou negação.
+11. O histórico de transações passa a apresentar a nova tentativa.
 
 ### Fluxos alternativos
 
 #### Plano não encontrado
 
 1. A API não localiza o plano informado.
-2. O processo não continua.
-3. O sistema informa que o plano não foi encontrado.
+2. A contratação não é realizada.
+3. O sistema apresenta uma mensagem de erro.
 
 #### Plano inativo
 
 1. A API identifica que o plano não está disponível para contratação.
-2. O processo não continua.
+2. A contratação não é realizada.
 3. O sistema informa que o plano não pode ser contratado.
 
-#### Usuário cancela
+#### Plano já utilizado pelo usuário
 
-1. O usuário não confirma a contratação.
-2. Nenhuma transação é criada.
-3. Nenhuma assinatura é ativada.
-4. O usuário retorna para a listagem de planos.
+1. A interface identifica o plano atual.
+2. O botão desse plano permanece desabilitado.
+3. Nenhuma nova solicitação é enviada pela interface.
+
+#### Transação negada
+
+1. O gateway simulado nega a autorização.
+2. A tentativa é registrada como transação negada.
+3. A assinatura não é criada nem alterada.
+4. O sistema apresenta a mensagem de negação.
 
 ### Pós-condições
 
-* Quando confirmado, o plano selecionado fica disponível para a solicitação de autorização.
-* A assinatura ainda não estará ativa antes da aprovação do pagamento.
+* Uma transação aprovada cria ou atualiza a assinatura do usuário.
+* Uma transação negada permanece registrada, mas não ativa uma assinatura.
+* O histórico de transações apresenta o resultado da tentativa.
 
 ---
 
@@ -474,7 +481,6 @@ Simular o envio dos dados da assinatura para um gateway de pagamento, que poder�
 
 * O usuário deve estar autenticado.
 * O usuário deve ter escolhido um plano válido e ativo.
-* O processo de contratação deve ter sido confirmado.
 
 ### Entradas enviadas ao gateway
 
@@ -538,7 +544,7 @@ Simular o envio dos dados da assinatura para um gateway de pagamento, que poder�
 3. O resultado deverá possuir uma mensagem explicativa.
 4. Uma aprovação poderá possuir um código de autorização simulado.
 5. O sistema deverá permitir demonstrar pagamentos aprovados e negados de maneira previsível.
-6. A regra exata utilizada pelo gateway para aprovar ou negar será definida durante a implementação do serviço simulado.
+6. O gateway negará a transação quando o nome do usuário contiver a palavra `Negado`, sem diferenciar letras maiúsculas de minúsculas. Nos demais casos, a transação será aprovada.
 
 ### Pós-condições em caso de aprovação
 
@@ -1021,7 +1027,6 @@ Usuário autenticado.
    * quantidade de músicas;
    * data de criação;
    * opção para visualizar detalhes;
-   * opção para excluir a lista.
 
 ### Fluxos alternativos
 
@@ -1228,69 +1233,9 @@ Usuário autenticado.
 
 ---
 
-## 25. UC25 — Excluir lista de reprodução
+## 25. Regras de negócio consolidadas
 
-### Objetivo
-
-Permitir que o usuário exclua uma lista de reprodução criada por ele.
-
-### Ator principal
-
-Usuário autenticado.
-
-### Pré-condições
-
-* O usuário deve estar autenticado.
-* A lista deve existir.
-* A lista deve pertencer ao usuário atual.
-
-### Entradas
-
-* identificador da lista;
-* identificador do usuário obtido por meio da sessão.
-
-### Fluxo principal
-
-1. O usuário acessa suas listas.
-2. O usuário seleciona a opção de excluir uma lista.
-3. O sistema solicita a confirmação da exclusão.
-4. O usuário confirma.
-5. O frontend envia a solicitação para a Web API.
-6. A API verifica se a lista pertence ao usuário.
-7. O sistema remove os itens associados à lista.
-8. O sistema exclui a lista.
-9. O sistema apresenta uma mensagem de confirmação.
-10. O usuário retorna para a página de suas listas.
-
-### Fluxos alternativos
-
-#### Usuário cancela a exclusão
-
-1. O usuário não confirma a exclusão.
-2. Nenhuma alteração é realizada.
-3. O usuário permanece na página atual.
-
-#### Lista não encontrada
-
-1. A API não localiza a lista.
-2. Nenhuma alteração é realizada.
-3. O sistema informa que a lista não foi encontrada.
-
-#### Lista pertence a outro usuário
-
-1. A API identifica que a lista pertence a outro usuário.
-2. A exclusão é negada.
-3. O sistema apresenta uma mensagem de acesso não permitido.
-
-### Pós-condições
-
-* A lista e seus itens associados deixam de existir.
-* As músicas continuam cadastradas no catálogo.
-* Os favoritos do usuário não são alterados.
-
-## 26. Regras de negócio consolidadas
-
-### 26.1 Usuários e autenticação
+### 25.1 Usuários e autenticação
 
 1. Todo usuário deverá possuir nome, endereço de e-mail e senha.
 2. O endereço de e-mail será obrigatório e não poderá ser utilizado por mais de um usuário.
@@ -1301,7 +1246,7 @@ Usuário autenticado.
 7. O logout deverá encerrar a sessão atual.
 8. O login será simplificado e não utilizará ASP.NET Core Identity nem JWT.
 
-### 26.2 Catálogo musical
+### 25.2 Catálogo musical
 
 1. Uma banda poderá possuir vários álbuns.
 2. Um álbum deverá pertencer a apenas uma banda.
@@ -1315,7 +1260,7 @@ Usuário autenticado.
 10. O banco armazenará somente o caminho ou o nome do arquivo relacionado à música.
 11. Os arquivos de áudio e imagens utilizados na execução local deverão estar incluídos no repositório do projeto.
 
-### 26.3 Pesquisa
+### 25.3 Pesquisa
 
 1. A pesquisa deverá localizar bandas pelo nome.
 2. A pesquisa deverá localizar músicas pelo título.
@@ -1328,7 +1273,7 @@ Usuário autenticado.
 9. Os campos utilizados frequentemente na busca deverão possuir índices quando apropriado.
 10. A quantidade de resultados devolvidos deverá ser limitada para evitar consultas desnecessariamente grandes.
 
-### 26.4 Planos
+### 25.4 Planos
 
 1. Todo plano deverá possuir nome, descrição, valor e situação.
 2. O valor do plano deverá ser maior que zero.
@@ -1336,7 +1281,7 @@ Usuário autenticado.
 4. O nome do plano será obrigatório.
 5. O sistema deverá apresentar ao usuário o nome e o valor do plano antes da confirmação da contratação.
 
-### 26.5 Assinaturas
+### 25.5 Assinaturas
 
 1. Uma assinatura deverá estar relacionada a um usuário e a um plano.
 2. A assinatura somente poderá ser ativada após a aprovação do pagamento.
@@ -1347,7 +1292,7 @@ Usuário autenticado.
 7. A assinatura deverá registrar a data de início quando for ativada.
 8. Um usuário sem assinatura ativa poderá consultar os planos disponíveis.
 
-### 26.6 Autorização de pagamento
+### 25.6 Autorização de pagamento
 
 1. O gateway de pagamento será simulado internamente pela aplicação.
 2. A solicitação de autorização deverá enviar:
@@ -1360,12 +1305,12 @@ Usuário autenticado.
 5. Uma aprovação poderá possuir um código de autorização simulado.
 6. Toda tentativa de pagamento deverá ser registrada como transação aprovada ou negada.
 7. Uma transação negada deverá permanecer registrada.
-8. A regra de aprovação ou negação deverá ser previsível para facilitar a demonstração do projeto.
+8. A transação será negada quando o nome do usuário contiver a palavra `Negado`; nos demais casos, será aprovada.
 9. O gateway não deverá ser acionado quando o usuário ou o plano não forem encontrados.
 10. O gateway não deverá ser acionado quando o valor do plano for inválido.
 11. Não serão implementadas notificações relacionadas às transações.
 
-### 26.7 Músicas favoritas
+### 25.7 Músicas favoritas
 
 1. Somente usuários autenticados poderão favoritar músicas.
 2. Uma música deverá existir antes de ser favoritada.
@@ -1375,7 +1320,7 @@ Usuário autenticado.
 6. A página de músicas favoritas deverá apresentar somente os registros do usuário atual.
 7. O relacionamento entre usuário e música favorita deverá possuir uma restrição que impeça duplicidades.
 
-### 26.8 Bandas favoritas
+### 25.8 Bandas favoritas
 
 1. Somente usuários autenticados poderão favoritar bandas.
 2. Uma banda deverá existir antes de ser favoritada.
@@ -1385,24 +1330,22 @@ Usuário autenticado.
 6. A página de bandas favoritas deverá apresentar somente os registros do usuário atual.
 7. O relacionamento entre usuário e banda favorita deverá possuir uma restrição que impeça duplicidades.
 
-### 26.9 Listas de reprodução
+### 25.9 Listas de reprodução
 
-1. Somente usuários autenticados poderão criar e gerenciar listas de reprodução.
+1. O usuário deverá estar autenticado para gerenciar suas listas.
 2. Toda lista deverá possuir um nome.
 3. A descrição da lista será opcional.
 4. Toda lista deverá pertencer a apenas um usuário.
 5. Um usuário poderá possuir várias listas.
-6. O usuário somente poderá visualizar, alterar ou excluir suas próprias listas.
+6. O usuário somente poderá visualizar suas próprias listas e gerenciar as músicas associadas a elas.
 7. Uma lista poderá possuir várias músicas.
 8. Uma música poderá pertencer a várias listas.
 9. Uma mesma música não poderá aparecer duas vezes na mesma lista.
 10. A associação entre lista e música deverá possuir uma restrição que impeça duplicidades.
-11. A exclusão de uma lista deverá remover seus itens associados.
-12. A exclusão de uma lista não deverá excluir as músicas do catálogo.
-13. A remoção de uma música da lista não deverá alterar seus favoritos.
-14. Uma lista poderá existir sem possuir músicas.
+11. A remoção de uma música da lista não deverá alterar os favoritos do usuário.
+12. Uma lista poderá existir sem possuir músicas.
 
-### 26.10 Integridade dos dados
+### 25.10 Integridade dos dados
 
 1. Os relacionamentos entre entidades deverão utilizar chaves estrangeiras.
 2. O banco deverá impedir registros duplicados de favoritos.
@@ -1416,7 +1359,7 @@ Usuário autenticado.
 
 ---
 
-## 27. Decisões técnicas relacionadas aos casos de uso
+## 26. Decisões técnicas relacionadas aos casos de uso
 
 1. A solução utilizará ASP.NET Core Web API no backend.
 2. O frontend será desenvolvido com ASP.NET Core MVC.

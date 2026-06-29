@@ -2,9 +2,16 @@
 
 ## 1. Objetivo
 
-Este documento representa as principais entidades, atributos e relacionamentos do domínio da Plataforma Musical.
+Este documento apresenta as principais entidades, atributos, enumerações e relacionamentos do domínio da Plataforma Musical.
 
-O modelo foi elaborado a partir dos casos de uso e das regras de negócio definidas para cadastro, autenticação, catálogo musical, assinaturas, pagamentos, favoritos e listas de reprodução.
+O modelo representa as funcionalidades implementadas para:
+
+* cadastro e autenticação de usuários;
+* catálogo de bandas, álbuns e músicas;
+* planos e assinaturas;
+* transações simuladas;
+* músicas e bandas favoritas;
+* listas de reprodução.
 
 ## 2. Diagrama
 
@@ -33,6 +40,9 @@ classDiagram
         +SituacaoAssinatura Situacao
         +DateTime DataInicio
         +DateTime? DataEncerramento
+        +Ativar()
+        +Inativar()
+        +Encerrar()
     }
 
     class Transacao {
@@ -44,6 +54,8 @@ classDiagram
         +string Mensagem
         +string? CodigoAutorizacao
         +DateTime DataHora
+        +CriarAprovada()
+        +CriarNegada()
     }
 
     class Banda {
@@ -109,10 +121,10 @@ classDiagram
     }
 
     Usuario "1" --> "0..*" Assinatura : possui
-    Plano "1" --> "0..*" Assinatura : contratado em
+    Plano "1" --> "0..*" Assinatura : corresponde
 
     Usuario "1" --> "0..*" Transacao : realiza
-    Plano "1" --> "0..*" Transacao : relacionado a
+    Plano "1" --> "0..*" Transacao : relacionado
 
     Banda "1" --> "0..*" Album : possui
     Album "1" --> "0..*" Musica : possui
@@ -124,156 +136,449 @@ classDiagram
     Banda "1" --> "0..*" BandaFavorita : recebe
 
     Usuario "1" --> "0..*" ListaReproducao : cria
-    ListaReproducao "1" --> "0..*" ItemListaReproducao : contem
-    Musica "1" --> "0..*" ItemListaReproducao : adicionada em
+    ListaReproducao "1" --> "0..*" ItemListaReproducao : contém
+    Musica "1" --> "0..*" ItemListaReproducao : participa
 
     Assinatura --> SituacaoAssinatura
     Transacao --> SituacaoTransacao
 ```
 
-## 3. Relacionamentos
+## 3. Entidades e relacionamentos
 
-### 3.1 Usuário e assinatura
+### 3.1 Usuário
 
-Um usuário poderá possuir várias assinaturas ao longo do tempo, mas somente uma poderá estar ativa.
+A entidade `Usuario` representa uma pessoa cadastrada na plataforma.
 
-A assinatura será criada somente quando o gateway de pagamento simulado aprovar a transação.
+Ela armazena:
 
-Quando uma nova assinatura for aprovada, uma eventual assinatura ativa anterior será encerrada e a nova assinatura passará a representar o plano atual do usuário.
+* identificador;
+* nome;
+* endereço de e-mail;
+* hash da senha;
+* data de criação.
 
-Cada assinatura estará relacionada a um único usuário e a um único plano.
+O endereço de e-mail é normalizado para letras minúsculas e possui restrição de unicidade no banco de dados.
 
+A senha não é armazenada em texto puro.
 
-### 3.2 Plano e assinatura
+Um usuário pode possuir:
 
-Um plano poderá ser contratado por vários usuários.
+* várias assinaturas ao longo do tempo;
+* várias transações;
+* várias músicas favoritas;
+* várias bandas favoritas;
+* várias listas de reprodução.
 
-Uma assinatura deverá estar vinculada a apenas um plano.
+Implementação:
 
-### 3.3 Transações
+```text
+PlataformaMusical.Dominio/Entidades/Usuario.cs
+```
 
-Uma transação representará uma tentativa de pagamento de um plano.
+Configuração do Entity Framework:
 
-Cada transação estará relacionada:
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDoUsuario.cs
+```
 
-* a um usuário;
-* a um plano;
-* ao valor enviado para autorização;
-* ao resultado devolvido pelo gateway simulado.
+### 3.2 Plano
 
-As transações aprovadas e negadas permanecerão registradas.
+A entidade `Plano` representa uma opção de assinatura oferecida pela plataforma.
 
-### 3.4 Catálogo musical
+Cada plano possui:
 
-Uma banda poderá possuir vários álbuns.
+* nome;
+* descrição;
+* valor;
+* indicação de disponibilidade.
 
-Cada álbum pertencerá a uma única banda e poderá possuir várias músicas.
+Somente planos ativos podem ser contratados.
 
-Cada música pertencerá a apenas um álbum.
+Um plano pode estar relacionado a várias assinaturas e várias transações.
 
-### 3.5 Músicas favoritas
+Implementação:
 
-O relacionamento entre usuários e músicas será representado pela entidade `MusicaFavorita`.
+```text
+PlataformaMusical.Dominio/Entidades/Plano.cs
+```
 
-A chave composta será formada por:
+Configuração do Entity Framework:
 
-* `UsuarioId`;
-* `MusicaId`.
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDoPlano.cs
+```
 
-Essa configuração impedirá que o mesmo usuário favorite a mesma música mais de uma vez.
+### 3.3 Assinatura
 
-### 3.6 Bandas favoritas
+A entidade `Assinatura` relaciona um usuário a um plano contratado.
 
-O relacionamento entre usuários e bandas será representado pela entidade `BandaFavorita`.
+Os estados possíveis são:
 
-A chave composta será formada por:
+```text
+Ativa
+Inativa
+Encerrada
+```
 
-* `UsuarioId`;
-* `BandaId`.
+Uma nova assinatura é criada inicialmente como ativa.
 
-Essa configuração impedirá que o mesmo usuário favorite a mesma banda mais de uma vez.
+Quando o usuário troca de plano após uma transação aprovada:
 
-### 3.7 Listas de reprodução
+1. a assinatura ativa anterior é encerrada;
+2. sua data de encerramento é preenchida;
+3. uma nova assinatura ativa é criada para o plano escolhido.
 
-Um usuário poderá criar várias listas de reprodução.
+O sistema consulta a assinatura ativa do usuário antes de iniciar uma nova contratação.
 
-Cada lista pertencerá a somente um usuário.
+A tentativa de contratar novamente o mesmo plano ativo é bloqueada pela camada de aplicação.
 
-A associação entre listas e músicas será representada pela entidade `ItemListaReproducao`.
+A regra de somente uma assinatura ativa por usuário é controlada pelo serviço de contratação e pela consulta da assinatura atual.
 
-A chave composta será formada por:
+Implementação:
 
-* `ListaReproducaoId`;
-* `MusicaId`.
+```text
+PlataformaMusical.Dominio/Entidades/Assinatura.cs
+PlataformaMusical.Dominio/Enumeracoes/SituacaoAssinatura.cs
+```
 
-Essa configuração impedirá que uma música apareça duas vezes na mesma lista.
+Serviço responsável pela contratação e troca de plano:
 
-## 4. Observações técnicas
+```text
+PlataformaMusical.Aplicacao/Servicos/ServicoDeContratacaoDePlano.cs
+Classe: ServicoDeContratacaoDePlano
+Métodos: ContratarAsync e RegistrarAprovacaoAsync
+```
 
-1. Os identificadores das entidades principais serão números inteiros gerados pelo banco de dados.
-2. As entidades associativas utilizarão chaves compostas.
-3. O arquivo MP3 não será armazenado no banco de dados.
-4. A entidade `Musica` armazenará somente o caminho relativo do arquivo.
-5. As capas e imagens também serão representadas por seus caminhos.
-6. A senha do usuário não deverá ser armazenada em texto puro.
-7. As enumerações representarão situações controladas pelo domínio.
-8. Os relacionamentos serão configurados posteriormente com o Entity Framework Core.
-9. As restrições de unicidade serão configuradas tanto no domínio quanto no banco de dados.
-10. O gateway de pagamento simulado não aparece como entidade porque representa um serviço da aplicação, e não um dado persistido no domínio.
+Configuração do Entity Framework:
 
-## 5. Decisões finais do modelo
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaAssinatura.cs
+```
 
-### 5.1 Assinatura e transação
+### 3.4 Transação
 
-A entidade `Transacao` estará diretamente relacionada ao usuário e ao plano porque representa uma tentativa de contratação, independentemente de o pagamento ser aprovado ou negado.
+A entidade `Transacao` representa uma tentativa de contratação de plano.
 
-Uma assinatura será criada somente após uma transação aprovada.
+Cada transação registra:
 
-Uma transação negada permanecerá registrada, mas não produzirá uma assinatura.
+* usuário;
+* plano;
+* valor;
+* situação;
+* mensagem;
+* código de autorização, quando aplicável;
+* data e hora.
 
-### 5.2 Unicidade dos usuários
+Os estados possíveis são:
 
-O endereço de e-mail deverá possuir uma restrição de unicidade no banco de dados.
+```text
+Aprovada
+Negada
+```
 
-A aplicação também verificará a existência do e-mail antes de cadastrar um novo usuário.
+Uma transação aprovada exige um código de autorização.
 
-### 5.3 Índices para pesquisa
+O código simulado é gerado no formato:
 
-Serão criados índices para os campos utilizados com frequência na pesquisa:
+```text
+SIM-IDENTIFICADOR
+```
+
+Uma transação negada não possui código de autorização.
+
+Tanto as transações aprovadas quanto as negadas permanecem registradas no histórico do usuário.
+
+Implementação:
+
+```text
+PlataformaMusical.Dominio/Entidades/Transacao.cs
+PlataformaMusical.Dominio/Enumeracoes/SituacaoTransacao.cs
+```
+
+Criação das transações:
+
+```text
+PlataformaMusical.Aplicacao/Servicos/ServicoDeContratacaoDePlano.cs
+Métodos: RegistrarAprovacaoAsync, RegistrarNegacaoAsync e GerarCodigoDeAutorizacao
+```
+
+Configuração do Entity Framework:
+
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaTransacao.cs
+```
+
+### 3.5 Gateway de autorização simulado
+
+O gateway de autorização não é uma entidade persistida. Ele representa uma integração simulada utilizada pela camada de aplicação.
+
+A transação é negada quando o nome do usuário contém a palavra:
+
+```text
+Negado
+```
+
+A comparação não diferencia letras maiúsculas de minúsculas.
+
+Nos demais casos, a autorização é aprovada.
+
+Implementação da interface:
+
+```text
+PlataformaMusical.Aplicacao/Interfaces/Transacoes/IGatewayDeAutorizacaoDeTransacao.cs
+```
+
+Implementação simulada:
+
+```text
+PlataformaMusical.Infraestrutura/Integracoes/Transacoes/GatewayDeAutorizacaoDeTransacaoSimulado.cs
+```
+
+### 3.6 Catálogo musical
+
+O catálogo possui três entidades principais:
+
+```text
+Banda
+Album
+Musica
+```
+
+Uma banda pode possuir vários álbuns.
+
+Cada álbum pertence a uma única banda.
+
+Um álbum pode possuir várias músicas.
+
+Cada música pertence a um único álbum.
+
+Implementações:
+
+```text
+PlataformaMusical.Dominio/Entidades/Banda.cs
+PlataformaMusical.Dominio/Entidades/Album.cs
+PlataformaMusical.Dominio/Entidades/Musica.cs
+```
+
+Configurações do Entity Framework:
+
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaBanda.cs
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDoAlbum.cs
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaMusica.cs
+```
+
+Os campos utilizados na busca possuem índices apropriados, principalmente:
 
 * nome da banda;
-* título da música.
+* título da música;
+* banda e título do álbum;
+* álbum e título da música.
 
-Esses índices apoiarão o requisito de desempenho da busca.
+### 3.7 Músicas favoritas
 
-### 5.4 Favoritos
+A entidade `MusicaFavorita` representa a associação entre um usuário e uma música.
 
-As entidades `MusicaFavorita` e `BandaFavorita` utilizarão chaves compostas.
+Sua chave primária composta utiliza:
 
-Essas chaves impedirão que um usuário favorite o mesmo conteúdo mais de uma vez.
+```text
+UsuarioId
+MusicaId
+```
 
-### 5.5 Listas de reprodução
+Essa chave impede que o mesmo usuário favorite a mesma música mais de uma vez.
 
-A entidade `ItemListaReproducao` utilizará uma chave composta formada pelo identificador da lista e pelo identificador da música.
+A remoção do favorito exclui somente o registro associativo. A música continua no catálogo.
 
-Essa chave impedirá que uma música seja adicionada duas vezes à mesma lista.
+Implementação:
 
-### 5.6 Arquivos de mídia
+```text
+PlataformaMusical.Dominio/Entidades/MusicaFavorita.cs
+```
 
-O conteúdo dos arquivos de música e das imagens não será armazenado no SQL Server.
+Configuração do Entity Framework:
 
-Na execução local, os arquivos ficarão dentro do projeto da Web API, e o banco armazenará somente seus caminhos relativos.
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaMusicaFavorita.cs
+```
 
-Em uma arquitetura de implantação no Microsoft Azure, os arquivos poderiam ser transferidos para o Azure Blob Storage, mantendo no Azure SQL Database somente seus endereços ou identificadores.
+### 3.8 Bandas favoritas
 
-### 5.7 Senha do usuário
+A entidade `BandaFavorita` representa a associação entre um usuário e uma banda.
 
-A senha não será armazenada em texto puro.
+Sua chave primária composta utiliza:
 
-Mesmo que o login seja simplificado, será armazenado somente o resultado de uma função de hash apropriada para senhas.
+```text
+UsuarioId
+BandaId
+```
 
-### 5.8 Gateway simulado
+Essa chave impede que o mesmo usuário favorite a mesma banda mais de uma vez.
 
-O gateway não será uma entidade persistida.
+A remoção do favorito não exclui a banda do catálogo.
 
-Ele será implementado como um serviço da camada de aplicação, acessado por meio de uma interface, para simular a aprovação ou a negação do pagamento.
+Implementação:
+
+```text
+PlataformaMusical.Dominio/Entidades/BandaFavorita.cs
+```
+
+Configuração do Entity Framework:
+
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaBandaFavorita.cs
+```
+
+### 3.9 Listas de reprodução
+
+A entidade `ListaReproducao` representa uma lista criada por um usuário.
+
+Cada lista possui:
+
+* identificador;
+* usuário proprietário;
+* nome;
+* descrição opcional;
+* data de criação.
+
+Um usuário pode criar várias listas.
+
+A interface permite:
+
+* criar listas;
+* consultar as listas do usuário;
+* abrir os detalhes de uma lista;
+* adicionar músicas;
+* remover músicas.
+
+A exclusão de listas não faz parte das funcionalidades disponibilizadas na interface.
+
+Implementação:
+
+```text
+PlataformaMusical.Dominio/Entidades/ListaReproducao.cs
+```
+
+Configuração do Entity Framework:
+
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaListaReproducao.cs
+```
+
+### 3.10 Itens das listas de reprodução
+
+A entidade `ItemListaReproducao` representa a associação entre uma lista e uma música.
+
+Sua chave primária composta utiliza:
+
+```text
+ListaReproducaoId
+MusicaId
+```
+
+Essa chave impede que a mesma música seja adicionada duas vezes à mesma lista.
+
+Uma música pode estar presente em várias listas diferentes.
+
+Implementação:
+
+```text
+PlataformaMusical.Dominio/Entidades/ItemListaReproducao.cs
+```
+
+Configuração do Entity Framework:
+
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDoItemListaReproducao.cs
+```
+
+## 4. Comportamentos de exclusão
+
+As relações entre usuários e seus dados utilizam:
+
+```text
+DeleteBehavior.Restrict
+```
+
+Esse comportamento impede a exclusão de um usuário enquanto existirem registros relacionados, como:
+
+* assinaturas;
+* transações;
+* favoritos;
+* listas de reprodução.
+
+As relações de assinatura e transação com o plano também utilizam `Restrict`.
+
+A relação entre uma lista de reprodução e seus itens utiliza:
+
+```text
+DeleteBehavior.Cascade
+```
+
+Portanto, caso uma lista seja removida diretamente pela camada de dados, seus itens associados também são removidos.
+
+A relação entre `ItemListaReproducao` e `Musica` utiliza:
+
+```text
+DeleteBehavior.Restrict
+```
+
+Assim, a remoção dos itens ou da lista não exclui as músicas do catálogo.
+
+Configurações relevantes:
+
+```text
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaAssinatura.cs
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaTransacao.cs
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDaListaReproducao.cs
+PlataformaMusical.Infraestrutura/Dados/Configuracoes/ConfiguracaoDoItemListaReproducao.cs
+```
+
+## 5. Persistência da contratação
+
+Em uma transação negada:
+
+1. uma entidade `Transacao` com situação `Negada` é criada;
+2. a transação é adicionada ao repositório;
+3. as alterações são persistidas;
+4. nenhuma assinatura é criada ou modificada.
+
+Em uma transação aprovada:
+
+1. um código de autorização é gerado;
+2. uma transação com situação `Aprovada` é criada;
+3. a assinatura ativa anterior, quando existente, é encerrada;
+4. uma nova assinatura ativa é criada;
+5. a transação e a assinatura são adicionadas aos repositórios;
+6. todas as alterações são persistidas por uma única unidade de trabalho.
+
+Implementação:
+
+```text
+PlataformaMusical.Aplicacao/Servicos/ServicoDeContratacaoDePlano.cs
+Classe: ServicoDeContratacaoDePlano
+Métodos: RegistrarNegacaoAsync e RegistrarAprovacaoAsync
+```
+
+Unidade de trabalho:
+
+```text
+PlataformaMusical.Dominio/Interfaces/IUnidadeDeTrabalho.cs
+PlataformaMusical.Infraestrutura/Dados/ContextoPlataformaMusical.cs
+```
+
+## 6. Arquivos de mídia
+
+Os arquivos de áudio, capas e imagens não são armazenados como conteúdo binário no SQL Server.
+
+O banco mantém somente seus caminhos relativos.
+
+Na execução local, os arquivos ficam no projeto da Web API:
+
+```text
+PlataformaMusical.Api/wwwroot/midias
+```
+
+A entidade `Musica` armazena o caminho do arquivo de áudio.
+
+As entidades `Album` e `Banda` armazenam os caminhos das capas e imagens.
