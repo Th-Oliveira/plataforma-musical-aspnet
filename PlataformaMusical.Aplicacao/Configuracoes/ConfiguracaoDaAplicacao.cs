@@ -33,6 +33,10 @@ public static class ConfiguracaoDaAplicacao
             IServicoDeCatalogo,
             ServicoDeCatalogo>();
 
+            servicos.AddScoped<
+            IServicoDeFavoritos,
+            ServicoDeFavoritos>();
+
         return servicos;
     }
 }
