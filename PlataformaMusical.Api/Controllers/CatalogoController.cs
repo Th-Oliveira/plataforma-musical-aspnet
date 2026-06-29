@@ -177,4 +177,30 @@ public sealed class CatalogoController : ControllerBase
 
         return Ok(musica);
     }
+
+    [HttpGet("busca")]
+    [ProducesResponseType(
+        typeof(ResultadoBuscaResposta),
+        StatusCodes.Status200OK)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(
+        typeof(ProblemDetails),
+        StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult<ResultadoBuscaResposta>>
+        BuscarAsync(
+            [FromQuery] string? termo,
+            CancellationToken cancellationToken,
+            [FromQuery] int limite = 10)
+    {
+        ResultadoBuscaResposta resultado =
+            await _servicoDeCatalogo
+                .BuscarAsync(
+                    termo,
+                    limite,
+                    cancellationToken);
+
+        return Ok(resultado);
+    }
 }

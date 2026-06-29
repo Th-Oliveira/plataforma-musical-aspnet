@@ -8,6 +8,10 @@ namespace PlataformaMusical.Aplicacao.Servicos;
 
 public sealed class ServicoDeCatalogo : IServicoDeCatalogo
 {
+
+    private const int LimiteMinimoDeBusca = 1;
+    private const int LimiteMaximoDeBusca = 50;
+
     private readonly IRepositorioDeBandas
         _repositorioDeBandas;
 
@@ -177,6 +181,56 @@ public sealed class ServicoDeCatalogo : IServicoDeCatalogo
             musica,
             album,
             banda);
+    }
+
+    public async Task<ResultadoBuscaResposta> BuscarAsync(
+        string? termo,
+        int limite,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(termo))
+        {
+            throw new ExcecaoDeAplicacao(
+                "O termo da busca é obrigatório.");
+        }
+
+        if (limite < LimiteMinimoDeBusca ||
+            limite > LimiteMaximoDeBusca)
+        {
+            throw new ExcecaoDeAplicacao(
+                $"O limite da busca deve estar entre {LimiteMinimoDeBusca} e {LimiteMaximoDeBusca}.");
+        }
+
+        string termoNormalizado = termo.Trim();
+
+        IReadOnlyList<Banda> bandas =
+            await _repositorioDeBandas
+                .BuscarPorNomeAsync(
+                    termoNormalizado,
+                    limite,
+                    cancellationToken);
+
+        IReadOnlyList<Musica> musicas =
+            await _repositorioDeMusicas
+                .BuscarPorTituloAsync(
+                    termoNormalizado,
+                    limite,
+                    cancellationToken);
+
+        IReadOnlyList<BandaResposta> bandasResposta =
+            bandas
+                .Select(MapearBanda)
+                .ToList();
+
+        IReadOnlyList<MusicaResposta> musicasResposta =
+            await MapearMusicasAsync(
+                musicas,
+                cancellationToken);
+
+        return new ResultadoBuscaResposta(
+            termoNormalizado,
+            bandasResposta,
+            musicasResposta);
     }
 
     private async Task<IReadOnlyList<MusicaResposta>>

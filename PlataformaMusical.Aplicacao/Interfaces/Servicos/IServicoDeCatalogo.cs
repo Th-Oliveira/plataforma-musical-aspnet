@@ -31,4 +31,9 @@ public interface IServicoDeCatalogo
     Task<MusicaResposta> ObterMusicaAsync(
         int musicaId,
         CancellationToken cancellationToken = default);
+
+    Task<ResultadoBuscaResposta> BuscarAsync(
+        string? termo,
+        int limite,
+        CancellationToken cancellationToken = default);
 }
