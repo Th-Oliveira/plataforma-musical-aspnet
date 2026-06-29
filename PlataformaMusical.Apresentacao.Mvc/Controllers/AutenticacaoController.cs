@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PlataformaMusical.Apresentacao.Mvc.Excecoes;
 using PlataformaMusical.Apresentacao.Mvc.Models.Autenticacao;
+using PlataformaMusical.Apresentacao.Mvc.Models.Usuarios;
 using PlataformaMusical.Apresentacao.Mvc.Servicos.Api;
 using PlataformaMusical.Apresentacao.Mvc.Sessao;
 
@@ -33,10 +34,11 @@ public sealed class AutenticacaoController : Controller
                 urlRetorno);
         }
 
-        var modelo = new LoginViewModel
-        {
-            UrlRetorno = urlRetorno
-        };
+        var modelo =
+            new LoginViewModel
+            {
+                UrlRetorno = urlRetorno
+            };
 
         return View(modelo);
     }
@@ -70,16 +72,9 @@ public sealed class AutenticacaoController : Controller
                         entrada,
                         cancellationToken);
 
-            HttpContext.Session.SetInt32(
-                ChavesDaSessao.UsuarioId,
-                usuario.Id);
-
-            HttpContext.Session.SetString(
-                ChavesDaSessao.UsuarioNome,
-                usuario.Nome);
-
-            HttpContext.Session.SetString(
-                ChavesDaSessao.UsuarioEmail,
+            ArmazenarUsuarioNaSessao(
+                usuario.Id,
+                usuario.Nome,
                 usuario.Email);
 
             TempData["MensagemSucesso"] =
@@ -87,6 +82,77 @@ public sealed class AutenticacaoController : Controller
 
             return RedirecionarAposLogin(
                 modelo.UrlRetorno);
+        }
+        catch (
+            ExcecaoDeComunicacaoComApi excecao)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                excecao.Message);
+
+            return View(modelo);
+        }
+    }
+
+    [HttpGet("cadastro")]
+    public IActionResult Cadastro()
+    {
+        int? usuarioId =
+            HttpContext.Session.GetInt32(
+                ChavesDaSessao.UsuarioId);
+
+        if (usuarioId.HasValue)
+        {
+            return RedirectToAction(
+                "Index",
+                "Home");
+        }
+
+        return View(
+            new CadastroUsuarioViewModel());
+    }
+
+    [HttpPost("cadastro")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cadastro(
+        CadastroUsuarioViewModel modelo,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(modelo);
+        }
+
+        try
+        {
+            var entrada =
+                new CadastrarUsuarioApiEntrada
+                {
+                    Nome = modelo.Nome,
+                    Email = modelo.Email,
+                    Senha = modelo.Senha
+                };
+
+            UsuarioCadastradoApiResposta usuario =
+                await _clienteApi
+                    .EnviarPostAsync<
+                        CadastrarUsuarioApiEntrada,
+                        UsuarioCadastradoApiResposta>(
+                        "api/usuarios",
+                        entrada,
+                        cancellationToken);
+
+            ArmazenarUsuarioNaSessao(
+                usuario.Id,
+                usuario.Nome,
+                usuario.Email);
+
+            TempData["MensagemSucesso"] =
+                $"Conta criada com sucesso. Bem-vindo, {usuario.Nome}!";
+
+            return RedirectToAction(
+                "Index",
+                "Home");
         }
         catch (
             ExcecaoDeComunicacaoComApi excecao)
@@ -110,6 +176,24 @@ public sealed class AutenticacaoController : Controller
 
         return RedirectToAction(
             nameof(Login));
+    }
+
+    private void ArmazenarUsuarioNaSessao(
+        int usuarioId,
+        string nome,
+        string email)
+    {
+        HttpContext.Session.SetInt32(
+            ChavesDaSessao.UsuarioId,
+            usuarioId);
+
+        HttpContext.Session.SetString(
+            ChavesDaSessao.UsuarioNome,
+            nome);
+
+        HttpContext.Session.SetString(
+            ChavesDaSessao.UsuarioEmail,
+            email);
     }
 
     private IActionResult RedirecionarAposLogin(
