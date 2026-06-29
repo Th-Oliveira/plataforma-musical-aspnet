@@ -1,0 +1,309 @@
+@using System.Globalization
+@model PlataformaMusical.Apresentacao.Mvc.Models.Planos.PlanosAssinaturaViewModel
+
+@{
+    ViewData["Title"] = "Planos e assinatura";
+
+    var culturaBrasileira =
+        CultureInfo.GetCultureInfo("pt-BR");
+}
+
+<section class="cabecalho-pagina">
+    <span class="titulo-secao-legenda">
+        Sua assinatura
+    </span>
+
+    <h1>
+        Planos e assinatura
+    </h1>
+
+    <p>
+        Consulte seu plano atual, altere sua assinatura
+        e acompanhe o histórico das transações.
+    </p>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.MensagemErro))
+{
+    <div class="alert alert-danger mt-4">
+        <strong>
+            Não foi possível carregar os dados da assinatura.
+        </strong>
+
+        <div>
+            @Model.MensagemErro
+        </div>
+    </div>
+}
+else
+{
+    <section class="secao-assinatura-atual">
+        <div class="titulo-secao">
+            <div>
+                <span class="titulo-secao-legenda">
+                    Situação atual
+                </span>
+
+                <h2>
+                    Minha assinatura
+                </h2>
+            </div>
+        </div>
+
+        @if (!Model.AssinaturaAtual.PossuiAssinatura)
+        {
+            <div class="cartao-sem-assinatura">
+                <div class="icone-assinatura">
+                    ♪
+                </div>
+
+                <div>
+                    <h3>
+                        Você ainda não possui uma assinatura
+                    </h3>
+
+                    <p>
+                        Escolha um dos planos disponíveis abaixo
+                        para começar.
+                    </p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="cartao-assinatura-atual">
+                <div>
+                    <span class="selo-plano-atual">
+                        Plano atual
+                    </span>
+
+                    <h3>
+                        @Model.AssinaturaAtual.NomePlano
+                    </h3>
+
+                    @if (Model.PlanoAtual is not null)
+                    {
+                        <div class="preco-assinatura-atual">
+                            @Model.PlanoAtual.Valor.ToString(
+                                "C",
+                                culturaBrasileira)
+
+                            <span>
+                                por mês
+                            </span>
+                        </div>
+                    }
+                </div>
+
+                <div class="dados-assinatura-atual">
+                    <span>
+                        Início da assinatura
+                    </span>
+
+                    <strong>
+                        @(Model.AssinaturaAtual.DataInicio?
+                            .ToLocalTime()
+                            .ToString("dd/MM/yyyy")
+                            ?? "Não informado")
+                    </strong>
+                </div>
+            </div>
+        }
+    </section>
+
+    <section class="secao-catalogo">
+        <div class="titulo-secao">
+            <div>
+                <span class="titulo-secao-legenda">
+                    Escolha seu acesso
+                </span>
+
+                <h2>
+                    Planos disponíveis
+                </h2>
+            </div>
+
+            <span class="contador-catalogo">
+                @Model.Planos.Count planos
+            </span>
+        </div>
+
+        <div class="grade-planos">
+            @foreach (var plano in Model.Planos)
+            {
+                bool planoAtual =
+                    Model.AssinaturaAtual.PlanoId ==
+                    plano.Id;
+
+                <article class="
+                    cartao-plano
+                    @(planoAtual
+                        ? "cartao-plano-atual"
+                        : string.Empty)">
+
+                    @if (planoAtual)
+                    {
+                        <span class="selo-plano-atual">
+                            Seu plano
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="selo-plano-disponivel">
+                            Disponível
+                        </span>
+                    }
+
+                    <h3>
+                        @plano.Nome
+                    </h3>
+
+                    <div class="preco-plano">
+                        @plano.Valor.ToString(
+                            "C",
+                            culturaBrasileira)
+
+                        <span>
+                            /mês
+                        </span>
+                    </div>
+
+                    <ul class="beneficios-plano">
+                        <li>
+                            Acesso ao catálogo musical
+                        </li>
+
+                        <li>
+                            Bandas e músicas favoritas
+                        </li>
+
+                        <li>
+                            Listas de reprodução personalizadas
+                        </li>
+                    </ul>
+
+                    @if (planoAtual)
+                    {
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary w-100"
+                            disabled>
+                            Plano atual
+                        </button>
+                    }
+                    else
+                    {
+                        <form
+                            asp-controller="Planos"
+                            asp-action="Contratar"
+                            asp-route-planoId="@plano.Id"
+                            method="post">
+
+                            <button
+                                type="submit"
+                                class="btn btn-plataforma w-100">
+
+                                @(Model.AssinaturaAtual.PossuiAssinatura
+                                    ? "Trocar para este plano"
+                                    : "Contratar plano")
+                            </button>
+                        </form>
+                    }
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="secao-catalogo">
+        <div class="titulo-secao">
+            <div>
+                <span class="titulo-secao-legenda">
+                    Pagamentos simulados
+                </span>
+
+                <h2>
+                    Histórico de transações
+                </h2>
+            </div>
+
+            <span class="contador-catalogo">
+                @Model.Transacoes.Count
+            </span>
+        </div>
+
+        @if (Model.Transacoes.Count == 0)
+        {
+            <div class="estado-vazio">
+                Nenhuma transação foi realizada até o momento.
+            </div>
+        }
+        else
+        {
+            <div class="lista-transacoes">
+                @foreach (var transacao in Model.Transacoes)
+                {
+                    bool aprovada =
+                        string.Equals(
+                            transacao.Situacao,
+                            "Aprovada",
+                            StringComparison.OrdinalIgnoreCase);
+
+                    <article class="item-transacao">
+                        <div class="
+                            icone-transacao
+                            @(aprovada
+                                ? "transacao-aprovada"
+                                : "transacao-negada")">
+
+                            @(aprovada ? "✓" : "×")
+                        </div>
+
+                        <div class="informacoes-transacao">
+                            <div class="titulo-transacao">
+                                <h3>
+                                    @transacao.NomePlano
+                                </h3>
+
+                                <span class="
+                                    situacao-transacao
+                                    @(aprovada
+                                        ? "situacao-aprovada"
+                                        : "situacao-negada")">
+
+                                    @transacao.Situacao
+                                </span>
+                            </div>
+
+                            <p>
+                                @transacao.Mensagem
+                            </p>
+
+                            <div class="metadados-transacao">
+                                <span>
+                                    @transacao.Valor.ToString(
+                                        "C",
+                                        culturaBrasileira)
+                                </span>
+
+                                <span>
+                                    @(transacao.DataHora
+                                        .ToLocalTime()
+                                        .ToString("dd/MM/yyyy HH:mm"))
+                                </span>
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                    transacao.CodigoAutorizacao))
+                                {
+                                    <span>
+                                        Código:
+                                        @transacao.CodigoAutorizacao
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+}

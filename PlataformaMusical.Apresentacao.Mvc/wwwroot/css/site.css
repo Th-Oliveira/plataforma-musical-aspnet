@@ -796,6 +796,233 @@ body {
     gap: 0.75rem;
 }
 
+.secao-assinatura-atual {
+    margin-top: 2.5rem;
+}
+
+.cartao-sem-assinatura,
+.cartao-assinatura-atual {
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 20px;
+    background: var(--cor-superficie);
+    box-shadow:
+        0 10px 28px rgba(30, 25, 70, 0.06);
+}
+
+.cartao-sem-assinatura {
+    justify-content: flex-start;
+}
+
+.icone-assinatura {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #7255ff,
+            #a64cff
+        );
+    color: #fff;
+    font-size: 2rem;
+}
+
+.cartao-sem-assinatura h3,
+.cartao-assinatura-atual h3 {
+    margin: 0.65rem 0 0.4rem;
+    font-size: 1.45rem;
+    font-weight: 750;
+}
+
+.cartao-sem-assinatura p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+}
+
+.selo-plano-atual,
+.selo-plano-disponivel {
+    width: fit-content;
+    padding: 0.35rem 0.65rem;
+    display: inline-flex;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.selo-plano-atual {
+    background: #e6fff0;
+    color: #187645;
+}
+
+.selo-plano-disponivel {
+    background: #efebff;
+    color: var(--cor-principal);
+}
+
+.preco-assinatura-atual,
+.preco-plano {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.preco-assinatura-atual span,
+.preco-plano span {
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.dados-assinatura-atual {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.dados-assinatura-atual span {
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+}
+
+.grade-planos {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.cartao-plano {
+    min-width: 0;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--cor-borda);
+    border-radius: 20px;
+    background: var(--cor-superficie);
+    box-shadow:
+        0 10px 28px rgba(30, 25, 70, 0.05);
+}
+
+.cartao-plano-atual {
+    border-color: #a99aff;
+    box-shadow:
+        0 14px 34px rgba(91, 61, 245, 0.14);
+}
+
+.cartao-plano h3 {
+    margin: 1rem 0 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 750;
+}
+
+.beneficios-plano {
+    margin: 1.5rem 0;
+    padding-left: 1.15rem;
+    flex: 1;
+    color: var(--cor-texto-suave);
+}
+
+.beneficios-plano li {
+    margin-bottom: 0.65rem;
+}
+
+.lista-transacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.item-transacao {
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    background: var(--cor-superficie);
+}
+
+.icone-transacao {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.transacao-aprovada {
+    background: #e5f8ed;
+    color: #17834b;
+}
+
+.transacao-negada {
+    background: #ffe8ea;
+    color: #c9313e;
+}
+
+.informacoes-transacao {
+    min-width: 0;
+    flex: 1;
+}
+
+.titulo-transacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.titulo-transacao h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.situacao-transacao {
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 750;
+}
+
+.situacao-aprovada {
+    background: #e5f8ed;
+    color: #17834b;
+}
+
+.situacao-negada {
+    background: #ffe8ea;
+    color: #c9313e;
+}
+
+.informacoes-transacao p {
+    margin: 0.45rem 0 0.75rem;
+    color: var(--cor-texto-suave);
+}
+
+.metadados-transacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    color: var(--cor-texto-suave);
+    font-size: 0.82rem;
+}
+
 @media (max-width: 767.98px) {
     .conteudo-principal {
         padding-top: 1.25rem;
@@ -894,6 +1121,25 @@ body {
     .form-adicionar-musica {
         grid-template-columns: 1fr;
     }
+
+    .cartao-sem-assinatura,
+    .cartao-assinatura-atual {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dados-assinatura-atual {
+        text-align: left;
+    }
+
+    .grade-planos {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-transacao {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 
 @media (
@@ -902,6 +1148,11 @@ body {
     max-width: 991.98px
 ) {
     .grade-bandas {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-planos {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
